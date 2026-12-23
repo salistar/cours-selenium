@@ -1,0 +1,46 @@
+name: Tests Selenium
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+
+      # Le site tourne en arrière-plan. On attend qu'il réponde avant de lancer les tests.
+      - name: Démarrer le site
+        run: |
+          node site/server.mjs &
+          curl --retry 10 --retry-connrefused --retry-delay 1 --silent --output /dev/null http://localhost:4300/
+
+      # Chrome est déjà installé sur ubuntu-latest. Selenium Manager trouve le pilote.
+      - name: Lancer les tests
+        run: mvn --batch-mode test
+
+      # Même si les tests échouent, on veut lire le rapport.
+      - name: Fabriquer le rapport
+        if: ${{ !cancelled() }}
+        run: mvn --batch-mode surefire-report:report-only
+
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: rapport-et-preuves
+          path: |
+            target/reports/
+            target/preuves/
+          retention-days: 14

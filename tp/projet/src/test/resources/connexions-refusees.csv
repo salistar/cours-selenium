@@ -1,0 +1,4 @@
+email,motDePasse,cas
+testeur@example.com,MauvaisCode,mot de passe faux
+inconnu@example.com,Secret123,compte inconnu
+testeur@example.com,secret123,mauvaise casse

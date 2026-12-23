@@ -1,0 +1,95 @@
+{
+  "cle": "selenium",
+  "titre": "Selenium WebDriver avec Java",
+  "sousTitre": "Du premier test à une suite fiable, rapide et lancée en continu",
+  "niveau": "Débutant à professionnel",
+  "prerequis": [
+    "Savoir utiliser un ordinateur sous Windows et une ligne de commande simple",
+    "Quelques bases de Java (classe, méthode, variable) aident ; chaque code est expliqué ligne par ligne",
+    "Un JDK 17 ou plus, Chrome et Node.js 18 ou plus pour les TP"
+  ],
+  "acquis": [
+    "Expliquer le trajet d'une commande, du code Java au navigateur, et trouver le maillon en cause",
+    "Installer Java et Maven, et laisser Selenium Manager choisir le pilote",
+    "Écrire des sélecteurs CSS et XPath qui résistent aux changements d'écran",
+    "Remplacer les pauses fixes par des attentes sur un état précis",
+    "Traiter listes, alertes, cadres, onglets, Shadow DOM et fichiers",
+    "Ranger le code en Page Objects, varier et isoler les données de test",
+    "Enquêter sur un échec avec une capture, un rapport Maven ou Allure, et corriger un test instable",
+    "Lancer les tests en parallèle et en intégration continue, et comparer Selenium à Playwright avec des arguments"
+  ],
+  "modules": [
+    {
+      "n": 1,
+      "slug": "01-architecture-webdriver",
+      "titre": "Comprendre Selenium et WebDriver",
+      "objectif": "Savoir expliquer le chemin d'une commande, du code Java jusqu'au navigateur, et trouver le maillon en cause quand ça casse."
+    },
+    {
+      "n": 2,
+      "slug": "02-installation-selenium-manager",
+      "titre": "Installer Java, Maven et laisser faire Selenium Manager",
+      "objectif": "Préparer un poste Windows complet, vérifier chaque étape et comprendre comment le pilote est choisi."
+    },
+    {
+      "n": 3,
+      "slug": "03-premier-test",
+      "titre": "Écrire et lire son premier test",
+      "objectif": "Écrire un premier test complet, le lancer, lire un résultat vert puis un résultat rouge sans paniquer."
+    },
+    {
+      "n": 4,
+      "slug": "04-selecteurs",
+      "titre": "Trouver les éléments : des sélecteurs qui durent",
+      "objectif": "Choisir un localisateur stable, écrire du CSS et du XPath utiles, et réparer un sélecteur fragile."
+    },
+    {
+      "n": 5,
+      "slug": "05-attentes",
+      "titre": "Attendre au bon moment, sans pause fixe",
+      "objectif": "Remplacer chaque pause fixe par une attente sur un état, choisir la bonne condition et éviter les délais cachés."
+    },
+    {
+      "n": 6,
+      "slug": "06-interactions-avancees",
+      "titre": "Listes, alertes, cadres, onglets et fichiers",
+      "objectif": "Traiter les cas particuliers de l'interface et reconnaître les erreurs qu'ils provoquent."
+    },
+    {
+      "n": 7,
+      "slug": "07-page-object",
+      "titre": "Ranger son code avec le Page Object",
+      "objectif": "Séparer l'histoire du test et les détails de la page, pour corriger à un seul endroit quand l'écran change."
+    },
+    {
+      "n": 8,
+      "slug": "08-donnees-de-test",
+      "titre": "Maîtriser ses données de test",
+      "objectif": "Lancer un même test avec plusieurs données, isoler chaque test et préparer un état sans passer par l'écran."
+    },
+    {
+      "n": 9,
+      "slug": "09-rapports-et-captures",
+      "titre": "Des échecs qui s'expliquent : captures et rapports",
+      "objectif": "Enregistrer une preuve à chaque échec, mener une enquête sur un cas réel et publier un rapport lisible."
+    },
+    {
+      "n": 10,
+      "slug": "10-grid-et-navigateurs",
+      "titre": "Plusieurs navigateurs, en parallèle, puis avec la Grid",
+      "objectif": "Lancer les mêmes tests sur un autre navigateur, les exécuter en parallèle sans mélange et comprendre Selenium Grid."
+    },
+    {
+      "n": 11,
+      "slug": "11-instabilite-et-debogage",
+      "titre": "Traquer les tests instables et déboguer",
+      "objectif": "Prouver qu'un test est instable, trouver sa cause avec méthode et utiliser le débogueur pas à pas."
+    },
+    {
+      "n": 12,
+      "slug": "12-ci-et-suite",
+      "titre": "Des tests en continu, et la suite de ton parcours",
+      "objectif": "Lancer les tests à chaque changement sur un serveur, choisir quoi lancer et quand, puis comparer Selenium et Playwright sans parti pris."
+    }
+  ]
+}
