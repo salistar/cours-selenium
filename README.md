@@ -10,6 +10,7 @@ Un cours vidéo en français, en 12 modules d'environ 10 minutes, avec un suppor
 - **Suivre le cours en ligne** : https://salistar.com/formation/selenium
 - **Support écrit** : [PDF, 21 pages](support/cours-selenium.pdf)
 - **Travaux pratiques et corrigés** : [archive ZIP](support/tp-selenium.zip) ou dossier [tp](tp)
+- **Vidéos** : 12 modules, 1 h 58 au total, dans la [publication « videos »](../../releases/tag/videos), sous-titres dans [sous-titres](sous-titres)
 
 ## Programme
 

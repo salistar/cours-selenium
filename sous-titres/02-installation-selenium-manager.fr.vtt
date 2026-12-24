@@ -1,0 +1,529 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.260
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:04.260 --> 00:00:07.520
+Dans le module précédent, tu as vu le chemin d'une commande.
+
+00:00:07.520 --> 00:00:09.260
+Maintenant, on installe chaque maillon,
+
+00:00:09.260 --> 00:00:14.640
+et surtout on le vérifie. Une installation contrôlée étape par étape t'évite des heures
+
+00:00:14.640 --> 00:00:15.934
+de recherche plus tard.
+
+00:00:16.934 --> 00:00:22.080
+Voici la liste complète. Les versions affichées sont celles utilisées pour préparer ce
+
+00:00:22.080 --> 00:00:24.760
+cours, en décembre deux mille vingt-six.
+
+00:00:24.760 --> 00:00:27.300
+Chez toi, elles seront peut-être plus récentes,
+
+00:00:27.300 --> 00:00:28.531
+et ce n'est pas grave.
+
+00:00:29.131 --> 00:00:32.864
+Il faut d'abord Java, dans sa version pour développeurs,
+
+00:00:32.864 --> 00:00:36.000
+appelée JDK. Un simple JRE exécute du Java,
+
+00:00:36.000 --> 00:00:37.920
+mais ne sait pas le compiler.
+
+00:00:37.920 --> 00:00:40.461
+Ensuite Maven, l'outil qui gère le projet.
+
+00:00:41.061 --> 00:00:44.435
+Selenium et JUnit, tu ne les installes pas à la main.
+
+00:00:44.435 --> 00:00:48.684
+Maven les téléchargera, parce qu'on les aura écrits dans un fichier.
+
+00:00:49.284 --> 00:00:51.600
+Enfin, Chrome, que tu as sûrement déjà,
+
+00:00:51.600 --> 00:00:55.640
+et Node, qui sert uniquement à faire tourner notre petite boutique.
+
+00:00:55.640 --> 00:00:58.030
+Selenium n'a pas besoin de Node.
+
+00:00:59.030 --> 00:01:00.840
+Première vérification, Java.
+
+00:01:00.840 --> 00:01:03.380
+Ouvre PowerShell et demande sa version.
+
+00:01:03.380 --> 00:01:06.646
+PowerShell est la fenêtre de commandes de Windows.
+
+00:01:07.246 --> 00:01:10.753
+La première ligne contient dix-sept : c'est ce qu'on veut.
+
+00:01:10.753 --> 00:01:13.620
+Temurin est une distribution gratuite de Java.
+
+00:01:13.620 --> 00:01:16.700
+Si Windows répond que le terme n'est pas reconnu,
+
+00:01:16.700 --> 00:01:20.443
+Java est absent, ou la fenêtre a été ouverte avant l'installation.
+
+00:01:21.043 --> 00:01:23.660
+Deuxième vérification, Chrome.
+
+00:01:23.660 --> 00:01:27.310
+Cette commande lit son numéro de version sans ouvrir le navigateur.
+
+00:01:27.310 --> 00:01:30.440
+Retiens le premier nombre, cent cinquante-neuf.
+
+00:01:30.440 --> 00:01:34.146
+C'est la version majeure, et le pilote devra porter la même.
+
+00:01:35.146 --> 00:01:38.400
+Maven est un simple dossier à décompresser.
+
+00:01:38.400 --> 00:01:41.180
+Aucun droit d'administrateur n'est nécessaire,
+
+00:01:41.180 --> 00:01:44.116
+ce qui est pratique sur un ordinateur d'entreprise.
+
+00:01:44.716 --> 00:01:48.160
+On télécharge l'archive depuis le site officiel d'Apache,
+
+00:01:48.160 --> 00:01:49.680
+et seulement celui-là.
+
+00:01:50.279 --> 00:01:54.180
+Puis on compare son empreinte avec celle publiée par Apache.
+
+00:01:54.180 --> 00:01:58.520
+L'empreinte est une longue suite de caractères calculée à partir du fichier.
+
+00:01:58.520 --> 00:02:01.840
+Si un seul octet change, elle change complètement.
+
+00:02:01.840 --> 00:02:03.944
+C'est ta preuve que le fichier est le bon.
+
+00:02:04.544 --> 00:02:07.740
+On décompresse dans un dossier réservé au TP.
+
+00:02:07.740 --> 00:02:10.920
+Le jour où tu veux tout enlever, tu supprimes ce dossier,
+
+00:02:10.920 --> 00:02:11.765
+et c'est fini.
+
+00:02:12.365 --> 00:02:15.900
+Enfin, on ajoute Maven au chemin de la fenêtre ouverte,
+
+00:02:15.900 --> 00:02:22.040
+pas à celui de Windows. En échange, il faut refaire ce réglage à chaque nouvelle fenêtre.
+
+00:02:22.040 --> 00:02:24.516
+Le TP un te donne le bloc complet à copier.
+
+00:02:25.516 --> 00:02:29.900
+La première ligne met le dossier de Maven au début du chemin de recherche.
+
+00:02:29.900 --> 00:02:32.002
+Elle n'affiche rien, et c'est normal.
+
+00:02:32.602 --> 00:02:34.291
+Puis on demande la version.
+
+00:02:34.291 --> 00:02:37.300
+Lis toujours trois choses : la version de Maven,
+
+00:02:37.300 --> 00:02:40.220
+son dossier, et surtout le Java qu'il utilise.
+
+00:02:40.220 --> 00:02:43.760
+C'est le piège classique. Tu as installé Java dix-sept,
+
+00:02:43.760 --> 00:02:46.220
+mais Maven en trouve un autre, plus ancien,
+
+00:02:46.220 --> 00:02:48.948
+à cause d'une variable qui s'appelle JAVA HOME.
+
+00:02:49.548 --> 00:02:53.160
+La ligne sur l'encodage, Cp douze cent cinquante-deux,
+
+00:02:53.160 --> 00:02:57.140
+explique pourquoi les accents s'affichent parfois mal sous Windows.
+
+00:02:57.140 --> 00:02:59.954
+Le TP contient le réglage qui corrige cela.
+
+00:03:00.954 --> 00:03:03.840
+Un projet Maven a toujours la même forme,
+
+00:03:03.840 --> 00:03:08.031
+et c'est une force : tu reconnais tout de suite n'importe quel projet Java.
+
+00:03:08.631 --> 00:03:11.860
+À la racine, le fichier pom point xml.
+
+00:03:11.860 --> 00:03:14.225
+C'est la carte d'identité du projet : son nom,
+
+00:03:14.225 --> 00:03:16.306
+ses bibliothèques, ses réglages.
+
+00:03:16.906 --> 00:03:20.800
+Le code des tests va dans src, test, java.
+
+00:03:20.800 --> 00:03:23.420
+Les données vont juste à côté, dans resources.
+
+00:03:23.420 --> 00:03:25.883
+Si tu places un fichier un dossier trop haut,
+
+00:03:25.883 --> 00:03:28.919
+Maven ne le voit pas, et il annonce zéro test.
+
+00:03:29.519 --> 00:03:32.280
+Notre boutique est dans le dossier site.
+
+00:03:32.280 --> 00:03:34.880
+Et tout ce qui est fabriqué arrive dans target.
+
+00:03:34.880 --> 00:03:37.400
+Ce dossier peut être effacé à tout moment,
+
+00:03:37.400 --> 00:03:39.687
+donc on n'y range jamais rien d'important.
+
+00:03:40.687 --> 00:03:43.320
+Voici la partie du pom qui nous intéresse.
+
+00:03:43.320 --> 00:03:47.340
+Une dépendance, c'est une bibliothèque dont le projet a besoin.
+
+00:03:47.340 --> 00:03:49.740
+On la décrit avec trois informations :
+
+00:03:49.740 --> 00:03:51.500
+qui la publie, comment elle s'appelle,
+
+00:03:51.500 --> 00:03:53.159
+et quelle version on veut.
+
+00:03:53.759 --> 00:03:56.480
+Pour Selenium, une seule entrée suffit.
+
+00:03:56.480 --> 00:03:58.880
+Elle apporte la prise en charge de Chrome,
+
+00:03:58.880 --> 00:04:01.460
+d'Edge, de Firefox et de Safari.
+
+00:04:01.460 --> 00:04:05.580
+Le mot test, à la fin, dit que la bibliothèque sert seulement aux tests,
+
+00:04:05.580 --> 00:04:06.677
+pas à l'application.
+
+00:04:07.277 --> 00:04:11.720
+Même chose pour JUnit. On fixe toujours une version précise.
+
+00:04:11.720 --> 00:04:15.860
+Avec une version flottante, tes tests pourraient casser un lundi matin,
+
+00:04:15.860 --> 00:04:18.021
+alors que personne n'a touché au code.
+
+00:04:19.021 --> 00:04:22.620
+Pendant longtemps, l'étape la plus pénible était le pilote.
+
+00:04:22.620 --> 00:04:26.380
+Il fallait le télécharger à la main, le ranger au bon endroit,
+
+00:04:26.380 --> 00:04:29.040
+et recommencer à chaque mise à jour de Chrome.
+
+00:04:29.040 --> 00:04:31.709
+Beaucoup de vieux tutoriels le demandent encore.
+
+00:04:32.308 --> 00:04:35.640
+Depuis Selenium quatre point six, c'est fini.
+
+00:04:35.640 --> 00:04:39.260
+Selenium Manager s'en occupe quand tu crées le navigateur.
+
+00:04:39.260 --> 00:04:45.280
+Si un tutoriel te demande de définir une propriété système avec le chemin de ChromeDriver,
+
+00:04:45.280 --> 00:04:47.656
+il date : tu peux passer cette étape.
+
+00:04:48.656 --> 00:04:53.660
+Voici comment il décide. D'abord, est-ce que ton code indique un pilote précis ?
+
+00:04:53.660 --> 00:04:55.869
+Si oui, on l'utilise et on s'arrête là.
+
+00:04:56.469 --> 00:05:01.260
+Sinon, il regarde dans le PATH, la liste des dossiers où Windows cherche les programmes.
+
+00:05:01.260 --> 00:05:06.320
+Attention : un vieux ChromeDriver oublié ici passe avant tout le reste.
+
+00:05:06.320 --> 00:05:07.981
+C'est une panne très courante.
+
+00:05:08.581 --> 00:05:11.420
+S'il n'y a rien, il lit la version de ton Chrome,
+
+00:05:11.420 --> 00:05:14.400
+puis cherche dans son cache, un dossier de ton compte,
+
+00:05:14.400 --> 00:05:16.426
+si le bon pilote est déjà là.
+
+00:05:17.026 --> 00:05:20.180
+Et s'il manque, il le télécharge une seule fois.
+
+00:05:20.180 --> 00:05:23.020
+Il faut donc une connexion Internet au premier lancement,
+
+00:05:23.020 --> 00:05:25.093
+et ensuite tout va plus vite.
+
+00:05:26.093 --> 00:05:28.700
+Tu n'es pas obligé de le croire sur parole.
+
+00:05:28.700 --> 00:05:33.160
+Avec la variable SE DEBUG, Selenium raconte tout ce qu'il fait.
+
+00:05:33.160 --> 00:05:37.043
+Et comme il est très bavard, on filtre les lignes qui parlent du pilote.
+
+00:05:37.643 --> 00:05:40.820
+On lit l'histoire complète : le pilote nécessaire,
+
+00:05:40.820 --> 00:05:44.700
+trouvé dans le cache, puis démarré sur un port libre de la machine.
+
+00:05:44.700 --> 00:05:46.880
+Remarque que le numéro finit par cent douze,
+
+00:05:46.880 --> 00:05:49.620
+alors que Chrome finit par cent huit.
+
+00:05:49.620 --> 00:05:53.508
+Ce n'est pas un problème, seule la version majeure doit être la même.
+
+00:05:54.108 --> 00:05:59.200
+Pense à éteindre ce mode ensuite, sinon chaque lancement remplira ton écran de messages,
+
+00:05:59.200 --> 00:06:02.362
+et tu ne verras plus le résultat de tes tests.
+
+00:06:03.362 --> 00:06:06.460
+En entreprise, tout ne se passe pas toujours aussi bien,
+
+00:06:06.460 --> 00:06:08.620
+parce que le réseau est filtré.
+
+00:06:08.620 --> 00:06:12.140
+Selenium Manager se règle avec des variables d'environnement,
+
+00:06:12.140 --> 00:06:13.961
+dont voici les principales.
+
+00:06:14.561 --> 00:06:18.440
+Tu peux lui donner un proxy, lui interdire tout téléchargement,
+
+00:06:18.440 --> 00:06:21.620
+ou l'envoyer vers une copie interne des pilotes.
+
+00:06:21.620 --> 00:06:25.803
+C'est la solution propre quand les machines n'ont pas accès à Internet.
+
+00:06:26.403 --> 00:06:31.165
+Tu peux aussi déplacer le cache, ou ignorer un vieux pilote qui traîne dans le PATH.
+
+00:06:31.765 --> 00:06:34.880
+La dernière concerne la confidentialité.
+
+00:06:34.880 --> 00:06:38.840
+Par défaut, Selenium envoie des statistiques d'usage anonymes.
+
+00:06:38.840 --> 00:06:42.891
+Signale-le à ton équipe sécurité, et coupe-le si elle le demande.
+
+00:06:43.891 --> 00:06:46.300
+Dernière pièce : le site à tester.
+
+00:06:46.300 --> 00:06:49.074
+On le démarre avec Node, dans sa propre fenêtre.
+
+00:06:49.674 --> 00:06:52.440
+Il affiche son adresse et garde la main.
+
+00:06:52.440 --> 00:06:54.980
+C'est normal, il attend les visites.
+
+00:06:54.980 --> 00:06:56.560
+Laisse cette fenêtre ouverte.
+
+00:06:56.560 --> 00:06:59.360
+S'il répond que l'adresse est déjà utilisée,
+
+00:06:59.360 --> 00:07:02.295
+c'est souvent parce qu'une autre fenêtre le fait déjà tourner.
+
+00:07:02.895 --> 00:07:06.520
+Dans une autre fenêtre, on demande la liste des produits.
+
+00:07:06.520 --> 00:07:08.480
+Le site répond avec quatre articles.
+
+00:07:08.480 --> 00:07:11.760
+Note bien le casque : son stock est à zéro.
+
+00:07:11.760 --> 00:07:14.393
+Il nous servira à tester un produit épuisé.
+
+00:07:15.393 --> 00:07:18.082
+Voici les pannes que tu risques de rencontrer.
+
+00:07:18.082 --> 00:07:22.029
+Garde ce tableau sous la main, il est aussi dans le support de cours.
+
+00:07:22.629 --> 00:07:26.940
+Si Maven n'est pas reconnu, tu as sans doute ouvert une nouvelle fenêtre.
+
+00:07:26.940 --> 00:07:28.558
+Refais le réglage du chemin.
+
+00:07:29.158 --> 00:07:33.780
+Les deux suivantes viennent de Java : soit tu as un JRE sans compilateur,
+
+00:07:33.780 --> 00:07:36.260
+soit Maven utilise une version trop ancienne.
+
+00:07:36.260 --> 00:07:41.643
+La commande mvn, espace, tiret v, te donne la réponse en deux secondes.
+
+00:07:42.243 --> 00:07:46.620
+Zéro test trouvé, c'est presque toujours un fichier au mauvais endroit,
+
+00:07:46.620 --> 00:07:49.394
+ou une classe dont le nom ne finit pas par Test.
+
+00:07:49.994 --> 00:07:54.520
+Et une session impossible à créer indique un pilote incompatible.
+
+00:07:54.520 --> 00:07:57.750
+Cherche un ancien ChromeDriver oublié sur la machine.
+
+00:07:58.750 --> 00:08:01.740
+Un cas très courant. Chrome vient d'être mis à jour cette nuit.
+
+00:08:01.740 --> 00:08:06.720
+Ce matin, le test échoue, et le message dit que le pilote ne supporte qu'une version
+
+00:08:06.720 --> 00:08:08.780
+plus ancienne. Que vérifies-tu ?
+
+00:08:08.780 --> 00:08:11.180
+A, le mot de passe du compte de test.
+
+00:08:11.180 --> 00:08:13.960
+B, un ancien ChromeDriver présent dans le PATH.
+
+00:08:13.960 --> 00:08:15.406
+C, le nom de la classe.
+
+00:08:16.006 --> 00:08:21.320
+Réfléchis un instant. Selenium Manager devrait trouver le bon pilote tout seul.
+
+00:08:21.320 --> 00:08:22.615
+Pourquoi ne l'a-t-il pas fait ?
+
+00:08:29.215 --> 00:08:33.840
+Réponse B. Un pilote trouvé dans le PATH passe avant le téléchargement automatique.
+
+00:08:33.840 --> 00:08:38.500
+Supprime ce vieux fichier, et Selenium Manager reprendra la main.
+
+00:08:38.500 --> 00:08:42.360
+Le mot de passe n'a rien à voir, car aucune page n'a été ouverte.
+
+00:08:42.360 --> 00:08:45.440
+Quant au nom de la classe, il aurait donné zéro test,
+
+00:08:45.440 --> 00:08:46.774
+pas une erreur de version.
+
+00:08:47.774 --> 00:08:51.180
+À toi. Fais les quatre vérifications sur ton poste,
+
+00:08:51.180 --> 00:08:55.080
+note la version majeure de Chrome, puis cherche le dossier du cache.
+
+00:08:55.080 --> 00:08:57.860
+Sans réglage particulier, il est dans ton compte,
+
+00:08:57.860 --> 00:09:00.680
+dans un dossier point cache, puis selenium.
+
+00:09:00.680 --> 00:09:02.855
+Il n'apparaîtra qu'après le premier test.
+
+00:09:03.455 --> 00:09:07.800
+Pour le bonus, essaie de demander la liste des produits avec la boutique arrêtée,
+
+00:09:07.800 --> 00:09:10.800
+et lis bien le message. Mets la vidéo en pause,
+
+00:09:10.800 --> 00:09:14.113
+et prends ton temps. Le TP un te guide pas à pas.
+
+00:09:19.113 --> 00:09:22.560
+Retenons l'essentiel. Il faut un JDK pour compiler,
+
+00:09:22.560 --> 00:09:25.229
+et Maven doit utiliser ce JDK là.
+
+00:09:25.829 --> 00:09:29.340
+Selenium et JUnit sont déclarés dans le pom.
+
+00:09:29.340 --> 00:09:31.731
+Tu ne télécharges aucun fichier à la main.
+
+00:09:32.331 --> 00:09:34.820
+Selenium Manager choisit le pilote.
+
+00:09:34.820 --> 00:09:39.625
+Et quand il se trompe, c'est souvent à cause d'un vieux pilote ou d'un réseau filtré.
+
+00:09:40.225 --> 00:09:42.520
+Surtout, on vérifie après chaque étape,
+
+00:09:42.520 --> 00:09:47.120
+sans attendre la fin. Pour le bonus, PowerShell disait qu'il ne pouvait pas se connecter
+
+00:09:47.120 --> 00:09:49.936
+au serveur. Garde ce message en tête :
+
+00:09:49.936 --> 00:09:52.120
+Chrome dira la même chose à sa façon.
+
+00:09:52.120 --> 00:09:55.500
+Dans le module trois, on écrit enfin notre premier test,
+
+00:09:55.500 --> 00:09:57.278
+et on le regarde passer au vert.

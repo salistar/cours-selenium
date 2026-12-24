@@ -1,0 +1,538 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.280
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:04.280 --> 00:00:06.840
+Si tu ne devais retenir qu'un module de ce cours,
+
+00:00:06.840 --> 00:00:11.660
+ce serait celui-ci. La plupart des tests qui réussissent un jour et échouent le lendemain
+
+00:00:11.660 --> 00:00:13.440
+ont un problème d'attente.
+
+00:00:13.440 --> 00:00:16.520
+Et la solution tient en une phrase : on attend un état,
+
+00:00:16.520 --> 00:00:17.565
+jamais une durée.
+
+00:00:18.565 --> 00:00:21.020
+Voyons le problème sur notre boutique.
+
+00:00:21.020 --> 00:00:23.360
+Le test ouvre la page des produits.
+
+00:00:23.360 --> 00:00:26.554
+Le navigateur répond : c'est bon, la page est chargée.
+
+00:00:27.154 --> 00:00:31.640
+Mais la page, elle, commence seulement à demander la liste au serveur.
+
+00:00:31.640 --> 00:00:35.380
+La réponse arrive environ quatre cents millisecondes plus tard.
+
+00:00:35.380 --> 00:00:38.300
+Le test ne le sait pas, et il lit tout de suite.
+
+00:00:38.900 --> 00:00:41.360
+Résultat, il trouve le mot Chargement,
+
+00:00:41.360 --> 00:00:44.860
+et aucun produit. Le site marche, le sélecteur est juste,
+
+00:00:44.860 --> 00:00:47.120
+et pourtant le test est rouge.
+
+00:00:47.120 --> 00:00:50.260
+Le test et la page avancent chacun à leur rythme.
+
+00:00:50.260 --> 00:00:53.014
+On appelle cela une situation de compétition,
+
+00:00:53.014 --> 00:00:54.652
+race condition en anglais.
+
+00:00:55.652 --> 00:00:58.360
+La première idée de tout le monde, c'est la pause.
+
+00:00:58.360 --> 00:01:00.680
+On dort trois secondes, et on lit ensuite.
+
+00:01:01.280 --> 00:01:04.760
+Ça a l'air de marcher. Mais réfléchis à deux situations.
+
+00:01:04.760 --> 00:01:07.960
+Un jour, le serveur est lent et met quatre secondes :
+
+00:01:07.960 --> 00:01:10.501
+le test échoue, alors que rien n'est cassé.
+
+00:01:11.101 --> 00:01:14.840
+Tous les autres jours, la liste arrive en moins d'une demi-seconde,
+
+00:01:14.840 --> 00:01:16.800
+et tu perds le reste du temps.
+
+00:01:16.800 --> 00:01:20.640
+Multiplie par deux cents tests, et tu attends dix minutes pour rien.
+
+00:01:20.640 --> 00:01:22.820
+Une pause fixe est donc toujours fausse :
+
+00:01:22.820 --> 00:01:24.556
+trop courte, ou trop longue.
+
+00:01:25.556 --> 00:01:28.280
+Ce n'est pas une théorie. Dans le projet,
+
+00:01:28.280 --> 00:01:31.600
+une classe fait dix fois le même contrôle avec une pause fixe,
+
+00:01:31.600 --> 00:01:33.860
+puis dix fois avec une vraie attente.
+
+00:01:33.860 --> 00:01:36.060
+Voici un extrait de la sortie réelle.
+
+00:01:36.660 --> 00:01:39.240
+La pause a été réglée exprès à la limite,
+
+00:01:39.240 --> 00:01:41.580
+à trois cent soixante-dix millisecondes.
+
+00:01:41.580 --> 00:01:44.540
+Sur dix essais, cinq passent et cinq échouent.
+
+00:01:44.540 --> 00:01:47.720
+Le même code, la même page, la même machine.
+
+00:01:47.720 --> 00:01:49.720
+C'est la définition d'un test instable,
+
+00:01:49.720 --> 00:01:54.888
+et tu peux imaginer ce que cela donne dans une série de deux cents tests lancée chaque nuit.
+
+00:01:55.488 --> 00:01:58.509
+Avec l'attente explicite, dix réussites sur dix.
+
+00:01:59.109 --> 00:02:01.597
+Et regarde le message : quatre attendus,
+
+00:02:01.597 --> 00:02:06.920
+zéro obtenu. Quand un test lit zéro là où il devrait y avoir plusieurs éléments,
+
+00:02:06.920 --> 00:02:09.182
+pense tout de suite à une attente manquante.
+
+00:02:10.182 --> 00:02:13.360
+L'attente explicite fait ce que tu ferais à la main :
+
+00:02:13.360 --> 00:02:15.620
+tu regardes la page, elle n'est pas prête,
+
+00:02:15.620 --> 00:02:18.688
+tu regardes encore. Dès qu'elle est prête, tu continues.
+
+00:02:19.288 --> 00:02:21.520
+Le délai que tu donnes est donc un maximum,
+
+00:02:21.520 --> 00:02:26.400
+pas une durée. Avec dix secondes de délai et une page prête en une demi-seconde,
+
+00:02:26.400 --> 00:02:31.020
+tu perds presque rien. Tu peux donc être généreux sur le maximum sans ralentir les tests
+
+00:02:31.020 --> 00:02:34.740
+qui passent. Seuls les tests qui échouent attendent jusqu'au bout,
+
+00:02:34.740 --> 00:02:38.079
+et c'est acceptable, puisqu'ils ont quelque chose à te dire.
+
+00:02:39.079 --> 00:02:44.000
+En code, on crée d'abord l'attente, avec le navigateur et le délai maximal.
+
+00:02:44.000 --> 00:02:46.276
+On la garde, et on la réutilise.
+
+00:02:46.876 --> 00:02:49.840
+Ensuite, on appelle until avec une condition.
+
+00:02:49.840 --> 00:02:52.900
+Ici, le message d'erreur doit être visible.
+
+00:02:52.900 --> 00:02:55.300
+Et comme la condition rend l'élément trouvé,
+
+00:02:55.300 --> 00:02:57.227
+on peut lire son texte dans la foulée.
+
+00:02:57.827 --> 00:03:02.120
+Même chose avant un clic : on attend que le bouton soit visible et actif,
+
+00:03:02.120 --> 00:03:03.116
+puis on clique.
+
+00:03:03.716 --> 00:03:08.280
+Et pour notre liste de produits, on attend qu'il y ait plus de zéro carte.
+
+00:03:08.280 --> 00:03:12.845
+C'est exactement cette ligne qui a donné dix réussites sur dix dans la démonstration.
+
+00:03:13.845 --> 00:03:16.220
+Voici ce qui se passe à l'intérieur.
+
+00:03:16.220 --> 00:03:19.364
+Selenium pose la question : est-ce que la condition est vraie ?
+
+00:03:19.964 --> 00:03:22.393
+Si oui, le test continue immédiatement.
+
+00:03:22.993 --> 00:03:27.560
+Si non, il attend une demi-seconde, vérifie que le délai n'est pas dépassé,
+
+00:03:27.560 --> 00:03:29.000
+et repose la question.
+
+00:03:29.600 --> 00:03:33.660
+Et si le délai est dépassé, il lève une Timeout Exception.
+
+00:03:33.660 --> 00:03:37.140
+Ce n'est pas une mauvaise nouvelle : c'est une information claire.
+
+00:03:37.140 --> 00:03:39.860
+Quelque chose que tu attendais n'est jamais arrivé.
+
+00:03:39.860 --> 00:03:42.280
+À toi de savoir si c'est le site qui est en faute,
+
+00:03:42.280 --> 00:03:45.860
+ou ton attente. La capture d'écran, prise à cet instant,
+
+00:03:45.860 --> 00:03:48.145
+te donnera presque toujours la réponse.
+
+00:03:49.145 --> 00:03:52.480
+Selenium fournit beaucoup de conditions toutes prêtes.
+
+00:03:52.480 --> 00:03:55.474
+Le bon choix dépend de ce que tu veux faire juste après.
+
+00:03:56.074 --> 00:03:58.320
+Pour lire, l'élément doit être visible.
+
+00:03:58.320 --> 00:04:01.046
+Pour cliquer, il doit être visible et actif.
+
+00:04:01.646 --> 00:04:04.692
+Pour un voile de chargement, on attend qu'il disparaisse.
+
+00:04:05.292 --> 00:04:07.080
+Pour une liste, on compte.
+
+00:04:07.080 --> 00:04:09.820
+Et pour un message, on attend le texte exact,
+
+00:04:09.820 --> 00:04:11.372
+ce qui est encore plus sûr.
+
+00:04:11.972 --> 00:04:16.220
+Après un clic qui change de page, on attend l'adresse ou le titre.
+
+00:04:16.220 --> 00:04:19.520
+La dernière sert quand la page remplace un bloc entier :
+
+00:04:19.520 --> 00:04:21.480
+on attend que l'ancien soit périmé.
+
+00:04:21.480 --> 00:04:24.540
+Le piège à éviter, c'est la condition de présence.
+
+00:04:24.540 --> 00:04:26.680
+Un élément peut être présent dans la page,
+
+00:04:26.680 --> 00:04:28.146
+et rester invisible.
+
+00:04:29.146 --> 00:04:31.560
+Et si aucune condition ne convient ?
+
+00:04:31.560 --> 00:04:35.740
+Tu écris la tienne. C'est une petite fonction qui reçoit le navigateur,
+
+00:04:35.740 --> 00:04:36.610
+et qui répond.
+
+00:04:37.210 --> 00:04:39.880
+Celle-ci cherche, parmi toutes les cartes,
+
+00:04:39.880 --> 00:04:42.060
+la première qui contient le mot Souris.
+
+00:04:42.060 --> 00:04:44.020
+Tant qu'elle ne la trouve pas, elle rend null,
+
+00:04:44.020 --> 00:04:47.202
+et until recommence. Dès qu'elle rend un élément,
+
+00:04:47.202 --> 00:04:48.312
+l'attente est finie.
+
+00:04:48.912 --> 00:04:51.473
+On récupère donc directement la bonne carte.
+
+00:04:51.473 --> 00:04:55.100
+Retiens la règle : null ou faux veut dire pas encore.
+
+00:04:55.100 --> 00:04:56.860
+Tout le reste veut dire c'est bon.
+
+00:04:56.860 --> 00:05:00.260
+Une seule précaution, ta fonction peut être appelée dix fois,
+
+00:05:00.260 --> 00:05:02.911
+donc elle doit regarder, jamais cliquer sur Payer.
+
+00:05:03.911 --> 00:05:06.960
+Un cas délicat : prouver qu'une chose n'est pas là.
+
+00:05:06.960 --> 00:05:10.936
+Par exemple, qu'aucun message d'erreur ne s'affiche après la connexion.
+
+00:05:11.536 --> 00:05:14.680
+Si tu vérifies tout de suite, la liste est vide,
+
+00:05:14.680 --> 00:05:17.320
+donc le test est vert. Mais c'est normal,
+
+00:05:17.320 --> 00:05:19.540
+le serveur n'a pas encore répondu.
+
+00:05:19.540 --> 00:05:22.180
+L'erreur arrivera peut-être une seconde plus tard,
+
+00:05:22.180 --> 00:05:23.748
+et personne ne la verra.
+
+00:05:24.348 --> 00:05:28.860
+La bonne méthode : attends d'abord quelque chose qui prouve que l'action est finie,
+
+00:05:28.860 --> 00:05:30.860
+ici le changement de page.
+
+00:05:30.860 --> 00:05:33.400
+Ensuite seulement, vérifie l'absence.
+
+00:05:33.400 --> 00:05:35.240
+Une absence ne se prouve qu'à la fin.
+
+00:05:36.240 --> 00:05:38.580
+Tu croiseras aussi l'attente implicite,
+
+00:05:38.580 --> 00:05:40.112
+surtout dans les vieux projets.
+
+00:05:40.712 --> 00:05:43.740
+C'est un réglage unique : à partir de là,
+
+00:05:43.740 --> 00:05:46.160
+chaque recherche patiente jusqu'à dix secondes,
+
+00:05:46.160 --> 00:05:49.960
+par exemple. C'est tentant, une ligne et tout semble marcher.
+
+00:05:49.960 --> 00:05:52.660
+Mais elle vérifie seulement que l'élément existe,
+
+00:05:52.660 --> 00:05:54.312
+pas qu'il est visible ou actif.
+
+00:05:54.912 --> 00:05:57.380
+L'explicite dit précisément ce qu'on attend,
+
+00:05:57.380 --> 00:05:59.640
+à l'endroit où on en a besoin.
+
+00:05:59.640 --> 00:06:04.200
+Dans ce cours, on laisse l'implicite à zéro et on n'utilise que l'explicite.
+
+00:06:04.200 --> 00:06:06.740
+Et surtout, on ne mélange jamais les deux.
+
+00:06:06.740 --> 00:06:07.556
+Voici pourquoi.
+
+00:06:08.556 --> 00:06:10.660
+J'ai mesuré les durées sur la boutique,
+
+00:06:10.660 --> 00:06:12.835
+avec un élément qui n'existe pas.
+
+00:06:13.435 --> 00:06:19.000
+Avec cinq secondes d'explicite seule, l'échec arrive après un peu plus de cinq secondes.
+
+00:06:19.000 --> 00:06:20.235
+C'est ce qu'on a demandé.
+
+00:06:20.835 --> 00:06:23.480
+En ajoutant quatre secondes d'implicite,
+
+00:06:23.480 --> 00:06:26.060
+l'échec arrive après huit secondes six.
+
+00:06:26.060 --> 00:06:28.440
+Ni quatre, ni cinq, ni neuf.
+
+00:06:28.440 --> 00:06:30.920
+La première recherche bloque quatre secondes,
+
+00:06:30.920 --> 00:06:36.079
+on patiente une demi-seconde, puis une deuxième recherche bloque encore quatre secondes.
+
+00:06:36.679 --> 00:06:41.640
+Le pire est ici. On attend la disparition d'un élément qui est déjà absent.
+
+00:06:41.640 --> 00:06:43.680
+Cela devrait être instantané.
+
+00:06:43.680 --> 00:06:45.840
+On perd quatre secondes, à chaque fois,
+
+00:06:45.840 --> 00:06:47.274
+sans aucun message.
+
+00:06:48.274 --> 00:06:52.478
+Pour les cas spéciaux, il existe une version réglable, Fluent Wait.
+
+00:06:53.078 --> 00:06:56.180
+On choisit le délai, la fréquence des contrôles,
+
+00:06:56.180 --> 00:06:58.040
+les erreurs à ignorer pendant l'attente,
+
+00:06:58.040 --> 00:07:02.460
+et surtout un message. C'est pratique pour une opération longue,
+
+00:07:02.460 --> 00:07:07.150
+comme la création d'un document, où contrôler deux fois par seconde serait inutile.
+
+00:07:07.750 --> 00:07:12.640
+Regarde le résultat quand ça échoue : le rapport PDF n'a pas été généré.
+
+00:07:12.640 --> 00:07:16.860
+La personne qui lit ce message à neuf heures du matin comprend tout de suite,
+
+00:07:16.860 --> 00:07:21.918
+sans ouvrir le code. Un bon test ne fait pas que détecter, il explique.
+
+00:07:22.918 --> 00:07:26.180
+Une situation classique. Après un clic sur Payer,
+
+00:07:26.180 --> 00:07:28.840
+un voile gris couvre la page pendant le calcul.
+
+00:07:28.840 --> 00:07:32.640
+Le clic suivant échoue, parce que le voile le reçoit à la place du bouton.
+
+00:07:32.640 --> 00:07:35.520
+Que fais-tu ? A, une pause de cinq secondes.
+
+00:07:35.520 --> 00:07:37.840
+B, attendre que le voile soit invisible.
+
+00:07:37.840 --> 00:07:39.886
+C, attendre que le bouton soit présent.
+
+00:07:40.486 --> 00:07:44.942
+Demande-toi quel état de la page prouve que l'utilisateur peut continuer.
+
+00:07:51.542 --> 00:07:57.200
+Réponse B. Le voile qui disparaît, c'est exactement ce que l'utilisateur attend aussi.
+
+00:07:57.200 --> 00:07:59.258
+La pause ralentit tout et échouera un jour.
+
+00:07:59.258 --> 00:08:02.760
+Quant à la réponse C, le bouton est présent depuis le début,
+
+00:08:02.760 --> 00:08:05.800
+sous le voile. La condition serait vraie tout de suite,
+
+00:08:05.800 --> 00:08:07.857
+et le clic échouerait encore.
+
+00:08:08.857 --> 00:08:11.766
+À toi de réparer un test. Il clique sur Valider,
+
+00:08:11.766 --> 00:08:15.660
+dort quatre secondes, puis vérifie le message Commande créée.
+
+00:08:15.660 --> 00:08:18.760
+Ensuite, il clique sur Fermer, dort deux secondes,
+
+00:08:18.760 --> 00:08:21.040
+et vérifie que le message a disparu.
+
+00:08:21.040 --> 00:08:24.111
+Remplace les deux pauses, sans changer ce qui est vérifié.
+
+00:08:24.712 --> 00:08:29.624
+Mets la vidéo en pause. Tu trouveras les deux conditions dans le tableau vu tout à l'heure.
+
+00:08:34.624 --> 00:08:37.540
+Pour le message, on attend le texte exact.
+
+00:08:37.540 --> 00:08:39.660
+Cette attente sert aussi de vérification :
+
+00:08:39.660 --> 00:08:42.820
+si le texte est différent, le test échoue,
+
+00:08:42.820 --> 00:08:45.921
+et le message d'erreur montre ce qui était attendu.
+
+00:08:46.521 --> 00:08:49.104
+Pour la fermeture, on attend l'invisibilité.
+
+00:08:49.104 --> 00:08:53.580
+Six secondes de pauses ont disparu, et le test est devenu plus sûr.
+
+00:08:53.580 --> 00:08:56.780
+L'erreur fréquente serait de remplacer quatre secondes par huit.
+
+00:08:56.780 --> 00:09:00.200
+Le test échouerait moins souvent, mais il resterait faux,
+
+00:09:00.200 --> 00:09:01.964
+et il serait deux fois plus lent.
+
+00:09:02.964 --> 00:09:06.780
+En résumé. On attend un état visible par l'utilisateur,
+
+00:09:06.780 --> 00:09:08.514
+jamais un nombre de secondes.
+
+00:09:09.114 --> 00:09:14.493
+Le délai est un maximum. Une attente bien écrite ne ralentit pas un test qui passe.
+
+00:09:15.093 --> 00:09:20.300
+L'implicite reste à zéro, et on place des attentes explicites après chaque action qui
+
+00:09:20.300 --> 00:09:21.025
+prend du temps.
+
+00:09:21.625 --> 00:09:25.280
+Et on soigne le message, pour la personne qui lira l'échec.
+
+00:09:25.280 --> 00:09:27.835
+Dans le module six, on quitte les écrans simples.
+
+00:09:27.835 --> 00:09:30.860
+Listes déroulantes, fenêtres surgissantes,
+
+00:09:30.860 --> 00:09:34.940
+cadres, onglets, fichiers : je te montre comment traiter chaque cas particulier,
+
+00:09:34.940 --> 00:09:37.207
+avec les vraies erreurs qu'ils provoquent.

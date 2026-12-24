@@ -1,0 +1,556 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.524
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:03.524 --> 00:00:07.660
+Vert hier, rouge ce matin, vert à nouveau dix minutes plus tard,
+
+00:00:07.660 --> 00:00:09.820
+sans que personne ne touche au code.
+
+00:00:09.820 --> 00:00:12.200
+Ce genre de test épuise une équipe.
+
+00:00:12.200 --> 00:00:15.180
+Aujourd'hui, on apprend à le prouver, à trouver sa cause,
+
+00:00:15.180 --> 00:00:16.953
+et à le corriger pour de bon.
+
+00:00:17.953 --> 00:00:23.500
+Un test instable donne des résultats différents dans des conditions qui semblent identiques.
+
+00:00:23.500 --> 00:00:25.110
+En anglais, on dit flaky.
+
+00:00:25.710 --> 00:00:27.860
+Son vrai danger n'est pas le temps perdu.
+
+00:00:27.860 --> 00:00:29.800
+C'est l'habitude qu'il crée.
+
+00:00:29.800 --> 00:00:32.660
+L'équipe se dit : ah, encore lui, relance.
+
+00:00:32.660 --> 00:00:35.040
+Et le jour où l'échec est un vrai défaut,
+
+00:00:35.040 --> 00:00:38.460
+tout le monde relance aussi, et le défaut part en production.
+
+00:00:38.460 --> 00:00:41.840
+Une série de tests vaut par la confiance qu'on lui donne.
+
+00:00:41.840 --> 00:00:44.340
+Un seul test instable suffit à l'abîmer,
+
+00:00:44.340 --> 00:00:47.523
+et il faut ensuite des semaines pour la reconstruire.
+
+00:00:48.523 --> 00:00:50.275
+Première étape, la preuve.
+
+00:00:50.275 --> 00:00:54.540
+Maven sait relancer un test échoué, ici jusqu'à trois fois.
+
+00:00:54.540 --> 00:00:57.820
+Voici la sortie réelle de notre test de démonstration,
+
+00:00:57.820 --> 00:00:59.875
+celui qui utilise une pause fixe.
+
+00:01:00.475 --> 00:01:02.640
+Il classe à part les tests qui ont échoué,
+
+00:01:02.640 --> 00:01:05.120
+puis réussi. Il les nomme flakes.
+
+00:01:05.120 --> 00:01:07.620
+Pour chacun, tu vois l'histoire : échec,
+
+00:01:07.620 --> 00:01:09.058
+échec, puis réussite.
+
+00:01:09.658 --> 00:01:12.300
+Le bilan : dix répétitions, quatre instables,
+
+00:01:12.300 --> 00:01:14.560
+et deux qui ont échoué à chaque fois.
+
+00:01:14.560 --> 00:01:16.460
+Cette option est un détecteur.
+
+00:01:16.460 --> 00:01:19.500
+Elle te dit où regarder. Elle ne répare absolument rien.
+
+00:01:19.500 --> 00:01:23.260
+Et regarde bien : même ici, le total final reste rouge,
+
+00:01:23.260 --> 00:01:25.781
+parce que deux répétitions n'ont jamais réussi.
+
+00:01:26.781 --> 00:01:28.740
+Beaucoup d'équipes activent la relance,
+
+00:01:28.740 --> 00:01:31.704
+et s'arrêtent là. C'est une erreur, voici pourquoi.
+
+00:01:32.304 --> 00:01:37.480
+Elle a des avantages. Elle évite de bloquer une livraison à cause d'un seul test fragile,
+
+00:01:37.480 --> 00:01:39.933
+et elle fournit la liste des coupables.
+
+00:01:40.533 --> 00:01:43.740
+Mais fais le calcul. Un test qui échoue une fois sur deux,
+
+00:01:43.740 --> 00:01:47.140
+relancé deux fois, finira vert dans sept cas sur huit.
+
+00:01:47.140 --> 00:01:49.500
+Un vrai défaut, qui touche un client sur deux,
+
+00:01:49.500 --> 00:01:51.520
+passerait donc presque inaperçu.
+
+00:01:51.520 --> 00:01:55.160
+Si tu utilises la relance, affiche la liste des tests relancés,
+
+00:01:55.160 --> 00:01:58.119
+et donne à chacun un responsable et une date.
+
+00:01:59.119 --> 00:02:03.236
+Deuxième étape, classer. Presque toutes les causes entrent dans six familles.
+
+00:02:03.836 --> 00:02:06.440
+L'attente manquante, de loin la plus courante.
+
+00:02:06.440 --> 00:02:07.694
+Tu connais le remède.
+
+00:02:08.294 --> 00:02:10.360
+Les données partagées entre deux tests,
+
+00:02:10.360 --> 00:02:14.748
+et l'ordre d'exécution. Ces deux là se montrent surtout en parallèle.
+
+00:02:15.348 --> 00:02:18.700
+L'environnement trop lent, ou un sélecteur qui trouve deux éléments,
+
+00:02:18.700 --> 00:02:20.209
+et prend l'un ou l'autre.
+
+00:02:20.809 --> 00:02:24.120
+Et n'oublie jamais la dernière : le site lui-même.
+
+00:02:24.120 --> 00:02:27.460
+Parfois, le test instable est le seul à voir un vrai défaut,
+
+00:02:27.460 --> 00:02:29.560
+qui n'arrive qu'une fois sur dix.
+
+00:02:29.560 --> 00:02:32.694
+Avant d'accuser le test, écarte cette possibilité.
+
+00:02:33.694 --> 00:02:36.432
+Le message d'erreur contient souvent un indice.
+
+00:02:36.432 --> 00:02:37.858
+Apprends à faire le lien.
+
+00:02:38.458 --> 00:02:41.887
+Zéro élément au lieu de quatre : la page n'était pas prête.
+
+00:02:42.487 --> 00:02:45.460
+Une valeur que ton test n'a jamais écrite :
+
+00:02:45.460 --> 00:02:50.761
+elle vient d'un autre. Rappelle-toi l'écran à deux cent cinquante-huit euros du module précédent.
+
+00:02:51.361 --> 00:02:54.713
+S'il échoue seul et passe en groupe, il dépend d'un voisin.
+
+00:02:55.313 --> 00:02:57.980
+S'il échoue la nuit, regarde la date.
+
+00:02:57.980 --> 00:03:01.540
+Un test qui calcule demain se trompe facilement autour de minuit,
+
+00:03:01.540 --> 00:03:02.821
+ou à la fin du mois.
+
+00:03:03.421 --> 00:03:07.976
+Et un clic intercepté vient d'un élément qui bouge ou qui recouvre la page.
+
+00:03:08.976 --> 00:03:10.880
+Voici la méthode complète.
+
+00:03:10.880 --> 00:03:12.690
+Elle évite de corriger au hasard.
+
+00:03:13.290 --> 00:03:17.680
+On reproduit. Vingt exécutions du même test donnent un taux de départ,
+
+00:03:17.680 --> 00:03:19.900
+par exemple trois échecs sur vingt.
+
+00:03:19.900 --> 00:03:22.544
+Note ce chiffre, tu en auras besoin à la fin.
+
+00:03:23.144 --> 00:03:26.340
+On compare une capture verte et une capture rouge.
+
+00:03:26.340 --> 00:03:28.239
+La différence saute souvent aux yeux.
+
+00:03:28.839 --> 00:03:32.160
+On pose une seule hypothèse, et on corrige la cause.
+
+00:03:32.160 --> 00:03:35.465
+Une seule à la fois, sinon tu ne sauras pas ce qui a marché.
+
+00:03:36.065 --> 00:03:39.940
+Et on relance vingt fois. Un seul passage au vert ne prouve rien,
+
+00:03:39.940 --> 00:03:42.640
+puisque le test passait déjà de temps en temps.
+
+00:03:42.640 --> 00:03:44.607
+C'est l'étape que tout le monde oublie.
+
+00:03:45.607 --> 00:03:49.855
+Au moment de corriger, demande-toi si tu soignes le symptôme ou la cause.
+
+00:03:50.455 --> 00:03:52.420
+À gauche, les gestes tentants.
+
+00:03:52.420 --> 00:03:55.320
+Une pause, un délai plus long, une relance.
+
+00:03:55.320 --> 00:03:57.560
+Le test devient vert pendant quelques jours,
+
+00:03:57.560 --> 00:04:00.491
+et le problème revient, plus difficile à trouver.
+
+00:04:01.091 --> 00:04:02.580
+À droite, les vraies corrections.
+
+00:04:02.580 --> 00:04:05.180
+Et si tu n'as pas le temps aujourd'hui ?
+
+00:04:05.180 --> 00:04:08.240
+Mets le test en quarantaine : il ne bloque plus la livraison,
+
+00:04:08.240 --> 00:04:13.620
+mais il tourne toujours à part, avec une personne responsable et une date limite.
+
+00:04:13.620 --> 00:04:17.387
+Une quarantaine sans date, c'est une suppression qui n'ose pas dire son nom.
+
+00:04:18.387 --> 00:04:21.280
+Pour répéter, inutile d'écrire une boucle.
+
+00:04:21.280 --> 00:04:23.156
+JUnit fournit une annotation.
+
+00:04:23.756 --> 00:04:26.740
+Repeated Test, avec le nombre voulu.
+
+00:04:26.740 --> 00:04:30.840
+Chaque répétition est un vrai test, avec son propre navigateur neuf,
+
+00:04:30.840 --> 00:04:32.437
+et sa ligne dans le rapport.
+
+00:04:33.037 --> 00:04:36.940
+Voici aussi la version réparée de notre test instable.
+
+00:04:36.940 --> 00:04:40.931
+La pause a disparu, et on attend que la page affiche quatre produits.
+
+00:04:41.531 --> 00:04:44.180
+Puis on vérifie la liste complète.
+
+00:04:44.180 --> 00:04:49.440
+Dans la démonstration du module cinq, l'attente explicite a donné dix réussites sur dix.
+
+00:04:49.440 --> 00:04:53.080
+Quand l'enquête est finie, remets l'annotation Test normale.
+
+00:04:53.080 --> 00:04:56.189
+On ne laisse pas vingt répétitions dans la série de tous les jours.
+
+00:04:57.189 --> 00:04:59.240
+Parfois, lire ne suffit pas.
+
+00:04:59.240 --> 00:05:01.620
+Il faut arrêter le temps, et regarder.
+
+00:05:01.620 --> 00:05:03.320
+C'est le rôle du débogueur.
+
+00:05:03.320 --> 00:05:07.324
+Je le décris ici avec VS Code, équipé de l'extension Java.
+
+00:05:07.924 --> 00:05:10.080
+Clique à gauche du numéro de ligne.
+
+00:05:10.080 --> 00:05:13.985
+Un point rouge apparaît. Le programme s'arrêtera juste avant cette ligne.
+
+00:05:14.585 --> 00:05:17.200
+Lance ensuite le test en mode débogage,
+
+00:05:17.200 --> 00:05:19.895
+avec un clic droit sur le triangle vert.
+
+00:05:20.495 --> 00:05:24.194
+Quand il s'arrête, survole une variable pour voir sa valeur.
+
+00:05:24.194 --> 00:05:27.530
+F dix avance d'une ligne, F onze entre dans la méthode.
+
+00:05:28.130 --> 00:05:31.020
+Et surtout, rends le navigateur visible.
+
+00:05:31.020 --> 00:05:33.300
+Voir la vraie page, figée au bon moment,
+
+00:05:33.300 --> 00:05:35.360
+vaut tous les journaux du monde.
+
+00:05:35.360 --> 00:05:38.860
+Tu peux même ouvrir la touche F douze et essayer ton sélecteur,
+
+00:05:38.860 --> 00:05:40.442
+en plein milieu du test.
+
+00:05:41.442 --> 00:05:43.940
+Il arrive qu'un test échoue avec Maven,
+
+00:05:43.940 --> 00:05:45.440
+mais passe dans l'éditeur.
+
+00:05:45.440 --> 00:05:47.821
+Dans ce cas, on débogue Maven lui-même.
+
+00:05:48.421 --> 00:05:51.620
+Une option suffit. On choisit une seule méthode,
+
+00:05:51.620 --> 00:05:53.069
+sinon on attendra longtemps.
+
+00:05:53.669 --> 00:05:57.620
+Maven se met en pause, et attend sur le port cinq mille cinq.
+
+00:05:57.620 --> 00:06:01.180
+Dans l'éditeur, tu choisis Attacher, avec ce numéro.
+
+00:06:01.180 --> 00:06:03.500
+Rien ne bouge tant que personne ne se branche,
+
+00:06:03.500 --> 00:06:06.060
+ce n'est pas un blocage. Pour abandonner,
+
+00:06:06.060 --> 00:06:07.324
+utilise Contrôle C.
+
+00:06:08.324 --> 00:06:11.604
+Quelques pièges à connaître, pour ne pas chercher un fantôme.
+
+00:06:12.204 --> 00:06:16.120
+Notre projet arrête un test après soixante secondes.
+
+00:06:16.120 --> 00:06:18.840
+Pendant que tu réfléchis devant un point d'arrêt,
+
+00:06:18.840 --> 00:06:24.400
+le temps passe. JUnit possède un réglage qui suspend cette limite pendant le débogage.
+
+00:06:24.400 --> 00:06:26.159
+Il est indiqué dans le TP trois.
+
+00:06:26.759 --> 00:06:30.280
+Quand tu t'arrêtes sur une ligne, la page finit de se charger.
+
+00:06:30.280 --> 00:06:32.841
+Le problème d'attente disparaît comme par magie.
+
+00:06:33.442 --> 00:06:38.820
+C'est donc un indice précieux : un test vert en débogage et rouge en vitesse normale
+
+00:06:38.820 --> 00:06:41.184
+a presque sûrement une attente manquante.
+
+00:06:41.784 --> 00:06:44.660
+Enfin, si le navigateur ne s'ouvre pas du tout,
+
+00:06:44.660 --> 00:06:46.460
+le débogueur ne sert à rien.
+
+00:06:46.460 --> 00:06:48.930
+Active plutôt les journaux de Selenium,
+
+00:06:48.930 --> 00:06:50.091
+vus au module deux.
+
+00:06:51.091 --> 00:06:54.260
+Travaillons sur un cas d'école, inventé pour ce cours,
+
+00:06:54.260 --> 00:06:55.353
+mais très réaliste.
+
+00:06:55.953 --> 00:06:58.400
+Un test modifie l'adresse d'un client.
+
+00:06:58.400 --> 00:07:00.530
+Il échoue environ une fois sur dix.
+
+00:07:01.130 --> 00:07:03.660
+Il n'échoue jamais sur ton ordinateur,
+
+00:07:03.660 --> 00:07:07.819
+seulement sur le serveur, et seulement quand les tests tournent en parallèle.
+
+00:07:08.419 --> 00:07:10.780
+Le message dit : adresse attendue, Rabat,
+
+00:07:10.780 --> 00:07:11.867
+adresse obtenue, Fès.
+
+00:07:12.467 --> 00:07:16.660
+Et le détail qui change tout : ce test n'écrit jamais le mot Fès.
+
+00:07:16.660 --> 00:07:18.540
+Alors, d'où vient cette valeur ?
+
+00:07:18.540 --> 00:07:21.027
+Prends un instant pour y penser, avant la suite.
+
+00:07:22.027 --> 00:07:24.200
+La valeur vient d'un autre test.
+
+00:07:24.200 --> 00:07:26.900
+Le test A écrit Rabat. Au même moment,
+
+00:07:26.900 --> 00:07:29.420
+le test B, qui utilise le même compte client,
+
+00:07:29.420 --> 00:07:32.119
+écrit Fès. Puis A relit, et trouve Fès.
+
+00:07:32.719 --> 00:07:35.280
+Les deux navigateurs sont bien séparés,
+
+00:07:35.280 --> 00:07:38.660
+l'attente est correcte, et pourtant le résultat est faux.
+
+00:07:38.660 --> 00:07:40.520
+Le problème est dans les données.
+
+00:07:40.520 --> 00:07:44.198
+Une recherche du mot Fès dans tout le projet le prouve en dix secondes.
+
+00:07:44.798 --> 00:07:48.040
+La correction : chaque test crée son propre client,
+
+00:07:48.040 --> 00:07:52.140
+avec un nom unique. Une relance automatique aurait masqué le conflit,
+
+00:07:52.140 --> 00:07:52.943
+sans l'enlever.
+
+00:07:53.943 --> 00:07:55.960
+Pour vérifier que tout est clair.
+
+00:07:55.960 --> 00:07:59.300
+Un test instable lit zéro produit au lieu de quatre.
+
+00:07:59.300 --> 00:08:01.020
+Quelle correction choisis-tu ?
+
+00:08:01.020 --> 00:08:02.980
+A, relancer trois fois en cas d'échec.
+
+00:08:02.980 --> 00:08:07.300
+B, passer la pause de trois cent soixante-dix millisecondes à deux secondes.
+
+00:08:07.300 --> 00:08:09.940
+C, attendre que quatre produits soient affichés.
+
+00:08:10.540 --> 00:08:12.720
+Une de ces réponses cache le problème,
+
+00:08:12.720 --> 00:08:15.314
+une autre le repousse, et une seule le supprime.
+
+00:08:21.914 --> 00:08:25.560
+Réponse C. On attend l'état voulu, avec un maximum,
+
+00:08:25.560 --> 00:08:28.400
+et le test devient à la fois sûr et rapide.
+
+00:08:28.400 --> 00:08:29.900
+La relance cache le problème.
+
+00:08:29.900 --> 00:08:34.300
+La pause plus longue le repousse : le test sera plus lent tous les jours,
+
+00:08:34.300 --> 00:08:37.770
+et il échouera encore le jour où le serveur sera chargé.
+
+00:08:38.770 --> 00:08:41.020
+À toi de jouer, sur ta machine.
+
+00:08:41.020 --> 00:08:45.040
+Lance la classe de démonstration, et note ton propre taux d'échec.
+
+00:08:45.040 --> 00:08:47.900
+Il sera différent du mien, et c'est justement la leçon :
+
+00:08:47.900 --> 00:08:51.660
+une pause réglée sur un ordinateur ne vaut rien sur un autre.
+
+00:08:51.660 --> 00:08:53.908
+Cherche ta limite, puis répare le test.
+
+00:08:54.508 --> 00:08:58.660
+Mets la vidéo en pause. La commande exacte est dans le TP trois,
+
+00:08:58.660 --> 00:09:01.052
+et tu as vu la correction un peu plus tôt.
+
+00:09:06.052 --> 00:09:09.100
+Résumons. On prouve l'instabilité en répétant le test,
+
+00:09:09.100 --> 00:09:10.712
+et on mesure un taux.
+
+00:09:11.312 --> 00:09:14.320
+On classe la cause, attente, données, ordre,
+
+00:09:14.320 --> 00:09:16.760
+environnement, sélecteur, ou défaut du site,
+
+00:09:16.760 --> 00:09:19.013
+et on corrige une seule chose à la fois.
+
+00:09:19.613 --> 00:09:22.060
+La relance automatique est un détecteur,
+
+00:09:22.060 --> 00:09:23.343
+jamais un remède.
+
+00:09:23.943 --> 00:09:28.840
+Et le débogueur change le rythme, donc il peut cacher un problème d'attente.
+
+00:09:28.840 --> 00:09:31.160
+Il nous reste une dernière étape.
+
+00:09:31.160 --> 00:09:35.280
+Dans le module douze, tes tests quittent ton ordinateur pour un serveur,
+
+00:09:35.280 --> 00:09:38.252
+et on regarde ensemble ce qui vient après Selenium.

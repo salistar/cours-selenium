@@ -1,0 +1,520 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.220
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:04.220 --> 00:00:06.820
+Un test, c'est une histoire plus des données.
+
+00:00:06.820 --> 00:00:10.560
+Et ce sont souvent les données qui font échouer les suites les mieux écrites.
+
+00:00:10.560 --> 00:00:13.280
+Aujourd'hui, on apprend à les varier, à les isoler,
+
+00:00:13.280 --> 00:00:15.018
+et à les préparer rapidement.
+
+00:00:16.018 --> 00:00:18.140
+Prenons la connexion refusée.
+
+00:00:18.140 --> 00:00:20.320
+Il y a plusieurs façons de se tromper,
+
+00:00:20.320 --> 00:00:23.280
+et le site doit toujours répondre la même chose.
+
+00:00:23.280 --> 00:00:25.540
+On pourrait copier trois fois le test.
+
+00:00:25.540 --> 00:00:28.168
+On va plutôt écrire les données dans un fichier.
+
+00:00:28.768 --> 00:00:32.740
+C'est un fichier CSV, des valeurs séparées par des virgules,
+
+00:00:32.740 --> 00:00:35.300
+que tu peux ouvrir dans un tableur.
+
+00:00:35.300 --> 00:00:37.462
+La première ligne donne le nom des colonnes.
+
+00:00:38.062 --> 00:00:40.880
+Puis une ligne par cas : un mauvais mot de passe,
+
+00:00:40.880 --> 00:00:43.700
+un compte inconnu, et une faute de majuscule.
+
+00:00:43.700 --> 00:00:45.680
+Remarque la troisième colonne.
+
+00:00:45.680 --> 00:00:49.805
+Elle ne sert pas au test, elle sert à la personne qui lira le rapport.
+
+00:00:50.805 --> 00:00:53.369
+Et voici le test, écrit une seule fois.
+
+00:00:53.369 --> 00:00:56.509
+JUnit va l'exécuter pour chaque ligne du fichier.
+
+00:00:57.109 --> 00:00:59.620
+L'annotation change : ce n'est plus Test,
+
+00:00:59.620 --> 00:01:04.280
+mais Parameterized Test. Et le nom utilise la troisième colonne.
+
+00:01:04.280 --> 00:01:06.640
+Les colonnes se comptent à partir de zéro,
+
+00:01:06.640 --> 00:01:09.017
+donc la troisième porte le numéro deux.
+
+00:01:09.618 --> 00:01:12.645
+On indique le fichier, et on saute la ligne de titre.
+
+00:01:13.245 --> 00:01:16.234
+Chaque colonne arrive dans un paramètre, dans l'ordre.
+
+00:01:16.834 --> 00:01:19.920
+Le reste ne change pas. On vérifie le message,
+
+00:01:19.920 --> 00:01:23.240
+et on vérifie qu'on est toujours sur la page de connexion.
+
+00:01:23.240 --> 00:01:27.540
+Le message d'erreur ne dit pas si c'est l'e-mail ou le mot de passe qui est faux,
+
+00:01:27.540 --> 00:01:30.559
+et c'est voulu : ce serait une aide pour un pirate.
+
+00:01:31.559 --> 00:01:35.642
+Dans le résultat, chaque ligne du fichier devient un test à part entière.
+
+00:01:36.242 --> 00:01:39.500
+On lit les trois refus, avec leur nom en français.
+
+00:01:39.500 --> 00:01:41.960
+Si un seul échoue, tu sais immédiatement lequel,
+
+00:01:41.960 --> 00:01:43.980
+et les deux autres continuent.
+
+00:01:43.980 --> 00:01:49.040
+Avec une boucle dans un seul test, le premier échec aurait arrêté tout le reste.
+
+00:01:49.640 --> 00:01:51.900
+Et le total compte bien cinq tests.
+
+00:01:51.900 --> 00:01:57.640
+Pour ajouter un cas demain, un collègue qui ne connaît pas Java pourra ajouter une ligne au fichier.
+
+00:01:58.640 --> 00:02:00.741
+JUnit propose plusieurs sources.
+
+00:02:00.741 --> 00:02:03.542
+Choisis la plus simple qui répond au besoin.
+
+00:02:04.142 --> 00:02:06.560
+Pour trois valeurs courtes, garde-les dans le code,
+
+00:02:06.560 --> 00:02:09.700
+juste au-dessus du test. On voit tout d'un coup d'œil.
+
+00:02:09.700 --> 00:02:12.065
+Pour une liste longue, prends un fichier.
+
+00:02:12.665 --> 00:02:15.400
+Pour un seul paramètre, Value Source suffit.
+
+00:02:15.400 --> 00:02:20.020
+Et Enum Source passe automatiquement en revue toutes les valeurs d'une liste fermée,
+
+00:02:20.020 --> 00:02:21.774
+comme des statuts de commande.
+
+00:02:22.374 --> 00:02:26.040
+Enfin, Method Source appelle une méthode qui fabrique les données.
+
+00:02:26.040 --> 00:02:29.175
+C'est utile pour de vrais objets, avec plusieurs champs.
+
+00:02:30.175 --> 00:02:33.780
+Attention à ne pas confondre beaucoup de données et bonnes données.
+
+00:02:33.780 --> 00:02:35.680
+Voici la recherche de produits.
+
+00:02:35.680 --> 00:02:38.541
+Trois valeurs, et chacune a une raison d'être là.
+
+00:02:39.141 --> 00:02:41.400
+Clavier, le cas normal, en minuscules.
+
+00:02:42.000 --> 00:02:46.169
+Sour, en majuscules et incomplet : on vérifie que la casse ne compte pas.
+
+00:02:46.769 --> 00:02:52.537
+Et asq, le milieu du mot casque : on vérifie que la recherche ne regarde pas seulement le début.
+
+00:02:53.137 --> 00:02:57.220
+Ajouter écran, souris et dix autres mots ne vérifierait rien de plus.
+
+00:02:57.220 --> 00:03:00.460
+Chaque ligne coûte plus d'une seconde de navigateur.
+
+00:03:00.460 --> 00:03:03.981
+Demande-toi toujours : quelle règle nouvelle cette donnée vérifie-t-elle ?
+
+00:03:04.981 --> 00:03:07.360
+Deuxième sujet, l'isolation.
+
+00:03:07.360 --> 00:03:11.384
+Un test isolé ne dépend de personne, et ne laisse rien derrière lui.
+
+00:03:11.984 --> 00:03:15.720
+Dans notre projet, une extension JUnit s'en occupe.
+
+00:03:15.720 --> 00:03:20.285
+Une extension, c'est une classe que JUnit appelle avant et après chaque test.
+
+00:03:20.885 --> 00:03:24.200
+Elle donne à chaque test un navigateur tout neuf.
+
+00:03:24.200 --> 00:03:27.360
+Comme le panier de la boutique est gardé dans le navigateur,
+
+00:03:27.360 --> 00:03:29.742
+chaque test commence avec un panier vide.
+
+00:03:30.342 --> 00:03:32.080
+Et elle ferme toujours à la fin.
+
+00:03:32.080 --> 00:03:35.180
+Résultat, tu peux lancer un test seul,
+
+00:03:35.180 --> 00:03:37.600
+les lancer tous, ou changer l'ordre.
+
+00:03:37.600 --> 00:03:41.040
+Si un test échoue seulement quand il tourne après un autre,
+
+00:03:41.040 --> 00:03:44.080
+l'isolation est cassée. C'est le premier point à vérifier,
+
+00:03:44.080 --> 00:03:46.075
+avant même de relire le code.
+
+00:03:47.075 --> 00:03:49.880
+Voici cette extension, un peu raccourcie.
+
+00:03:49.880 --> 00:03:53.613
+Tu n'as pas à la retenir par cœur, mais tu dois comprendre son rôle.
+
+00:03:54.213 --> 00:03:57.400
+Elle s'engage à faire deux choses : fournir un paramètre,
+
+00:03:57.400 --> 00:03:59.297
+et agir après chaque test.
+
+00:03:59.897 --> 00:04:03.300
+Quand un test demande un WebDriver en paramètre,
+
+00:04:03.300 --> 00:04:05.460
+JUnit appelle cette méthode.
+
+00:04:05.460 --> 00:04:08.869
+Elle ouvre un navigateur, et le range pour ce test là.
+
+00:04:09.469 --> 00:04:14.380
+Après le test, réussi ou non, elle récupère le navigateur et le ferme.
+
+00:04:14.380 --> 00:04:16.540
+Tes tests n'ont donc plus ni ouverture,
+
+00:04:16.540 --> 00:04:20.920
+ni fermeture. Il leur suffit de demander un navigateur en paramètre,
+
+00:04:20.920 --> 00:04:22.456
+et il arrive tout seul.
+
+00:04:23.456 --> 00:04:25.200
+Troisième sujet, la préparation.
+
+00:04:25.200 --> 00:04:31.060
+Pour tester le total du panier, faut-il vraiment passer par la page des produits à chaque fois ?
+
+00:04:31.660 --> 00:04:34.280
+Par l'écran, tu fais comme l'utilisateur.
+
+00:04:34.280 --> 00:04:37.320
+C'est lent, et si la page des produits est en panne,
+
+00:04:37.320 --> 00:04:39.540
+tous les tests du panier deviennent rouges,
+
+00:04:39.540 --> 00:04:41.467
+alors que le panier marche très bien.
+
+00:04:42.067 --> 00:04:44.200
+En direct, tu places les données toi-même,
+
+00:04:44.200 --> 00:04:46.340
+par une API ou dans le navigateur.
+
+00:04:46.340 --> 00:04:50.860
+C'est rapide et ciblé. Le risque, c'est de préparer un état qui n'existe plus dans la
+
+00:04:50.860 --> 00:04:54.740
+réalité. La bonne formule : un ou deux parcours complets par l'écran,
+
+00:04:54.740 --> 00:04:58.340
+et le reste en direct. Ainsi, si le format change,
+
+00:04:58.340 --> 00:05:00.256
+ces parcours complets te préviendront.
+
+00:05:01.256 --> 00:05:06.080
+Un exemple concret. Notre boutique garde le panier dans le local storage,
+
+00:05:06.080 --> 00:05:09.236
+une petite mémoire du navigateur, propre à chaque site.
+
+00:05:09.837 --> 00:05:13.420
+On ouvre d'abord le site, parce que cette mémoire lui appartient.
+
+00:05:13.420 --> 00:05:16.215
+Sans cette ligne, on écrirait au mauvais endroit.
+
+00:05:16.815 --> 00:05:19.901
+Puis on écrit directement deux écrans dans le panier.
+
+00:05:20.501 --> 00:05:24.120
+Et on ouvre le panier : trois cent soixante-dix-huit euros.
+
+00:05:24.120 --> 00:05:27.820
+Dans l'exécution du projet, ce test dure moins d'une seconde.
+
+00:05:27.820 --> 00:05:30.400
+Celui qui passe par l'écran, avec trois ajouts,
+
+00:05:30.400 --> 00:05:33.520
+en prend presque deux. La différence paraît petite,
+
+00:05:33.520 --> 00:05:36.002
+mais elle se multiplie par le nombre de tests.
+
+00:05:37.002 --> 00:05:38.900
+Notre boutique est simple.
+
+00:05:38.900 --> 00:05:41.440
+Sur un vrai serveur, les données sont partagées,
+
+00:05:41.440 --> 00:05:43.411
+et il faut quelques règles de plus.
+
+00:05:44.011 --> 00:05:47.720
+Crée un compte pour chaque test, idéalement par une API,
+
+00:05:47.720 --> 00:05:50.880
+l'interface qui permet à deux programmes de se parler.
+
+00:05:50.880 --> 00:05:54.319
+Deux tests qui modifient le même compte finiront par se gêner.
+
+00:05:54.919 --> 00:05:58.260
+Donne-lui un nom unique. En Java, un UUID,
+
+00:05:58.260 --> 00:06:00.646
+un identifiant aléatoire, suffit largement.
+
+00:06:01.246 --> 00:06:04.060
+N'utilise jamais de vraies données de clients.
+
+00:06:04.060 --> 00:06:06.680
+C'est une question de respect, et aussi de loi.
+
+00:06:07.280 --> 00:06:09.640
+Et aucun mot de passe réel dans le code.
+
+00:06:09.640 --> 00:06:12.120
+Il vient d'une variable d'environnement,
+
+00:06:12.120 --> 00:06:15.060
+ou du coffre de ton serveur d'intégration.
+
+00:06:15.060 --> 00:06:17.380
+Le compte d'essai de la boutique est une exception,
+
+00:06:17.380 --> 00:06:19.720
+parce qu'il est public et inventé.
+
+00:06:20.720 --> 00:06:24.980
+Dernier sujet, et le plus amusant : les données impossibles.
+
+00:06:24.980 --> 00:06:28.620
+Comment vérifier ce que voit le client quand le serveur est en panne,
+
+00:06:28.620 --> 00:06:30.384
+alors que le serveur marche ?
+
+00:06:30.984 --> 00:06:33.900
+On utilise BiDi, vu dans le premier module.
+
+00:06:33.900 --> 00:06:37.820
+Le test demande à Chrome de retenir une adresse précise,
+
+00:06:37.820 --> 00:06:39.600
+celle de la liste des produits.
+
+00:06:39.600 --> 00:06:41.808
+Puis il ouvre la page, normalement.
+
+00:06:42.408 --> 00:06:47.360
+Quand la page demande la liste, Chrome met la requête de côté et prévient le test.
+
+00:06:47.360 --> 00:06:50.518
+Et c'est le test qui répond, à la place du serveur :
+
+00:06:50.518 --> 00:06:53.737
+erreur cinq cents. Le vrai serveur n'a rien vu passer.
+
+00:06:54.737 --> 00:06:57.460
+Voici la capture prise pendant ce test.
+
+00:06:57.460 --> 00:07:01.247
+La page ne montre ni écran blanc, ni code incompréhensible.
+
+00:07:01.847 --> 00:07:05.680
+Elle affiche un message clair : produits indisponibles.
+
+00:07:05.680 --> 00:07:09.360
+C'est ce que l'équipe avait promis, et c'est ce que le test vérifie.
+
+00:07:09.360 --> 00:07:12.280
+Ce comportement est très difficile à contrôler à la main,
+
+00:07:12.280 --> 00:07:15.262
+parce qu'il faudrait casser le serveur au bon moment.
+
+00:07:15.862 --> 00:07:19.920
+Dans le projet, tout est caché dans une classe appelée Faux Serveur.
+
+00:07:19.920 --> 00:07:21.860
+Le test tient en trois lignes.
+
+00:07:21.860 --> 00:07:25.620
+Et si l'interface BiDi change dans une prochaine version,
+
+00:07:25.620 --> 00:07:27.536
+un seul fichier sera à corriger.
+
+00:07:28.536 --> 00:07:31.280
+Un collègue te montre un test étrange.
+
+00:07:31.280 --> 00:07:34.100
+Vider le panier passe quand on lance toute la série,
+
+00:07:34.100 --> 00:07:36.180
+mais il échoue quand on le lance seul.
+
+00:07:36.180 --> 00:07:40.260
+Quelle est la cause ? A, il compte sur un produit ajouté par un autre test.
+
+00:07:40.260 --> 00:07:42.280
+B, le navigateur est trop lent.
+
+00:07:42.280 --> 00:07:44.147
+C, le sélecteur du bouton est faux.
+
+00:07:44.747 --> 00:07:47.540
+Pense à ce qui est différent entre les deux lancements.
+
+00:07:47.540 --> 00:07:49.987
+Le code du test, lui, n'a pas changé.
+
+00:07:56.587 --> 00:07:59.820
+Réponse A. Lancé seul, le panier est vide,
+
+00:07:59.820 --> 00:08:01.880
+donc il n'y a pas de bouton à cliquer.
+
+00:08:01.880 --> 00:08:04.680
+Le test vivait grâce aux restes d'un autre.
+
+00:08:04.680 --> 00:08:07.760
+La solution : il doit ajouter lui-même un produit.
+
+00:08:07.760 --> 00:08:09.900
+Un sélecteur faux échouerait dans les deux cas,
+
+00:08:09.900 --> 00:08:12.557
+et la lenteur n'aurait pas cette régularité.
+
+00:08:13.557 --> 00:08:18.320
+Exercice. Un formulaire accepte les âges de dix-huit à soixante-cinq ans,
+
+00:08:18.320 --> 00:08:21.140
+bornes comprises. Quelles valeurs choisis-tu ?
+
+00:08:21.140 --> 00:08:23.708
+Et combien en fais-tu passer par le navigateur ?
+
+00:08:23.708 --> 00:08:25.858
+Écris l'annotation avec ses données.
+
+00:08:26.458 --> 00:08:31.473
+Mets la vidéo en pause. Pense aux endroits où un développeur peut se tromper d'un cran.
+
+00:08:36.473 --> 00:08:39.328
+Quatre valeurs suffisent : dix-sept, dix-huit,
+
+00:08:39.328 --> 00:08:41.640
+soixante-cinq et soixante-six.
+
+00:08:41.640 --> 00:08:44.340
+Les erreurs se cachent au bord des intervalles,
+
+00:08:44.340 --> 00:08:47.345
+avec un inférieur à la place d'un inférieur ou égal.
+
+00:08:47.345 --> 00:08:51.839
+Tester trente, quarante et cinquante vérifierait trois fois la même chose.
+
+00:08:52.439 --> 00:08:55.680
+Et remarque qu'il n'y a pas de navigateur ici.
+
+00:08:55.680 --> 00:08:58.580
+La règle se vérifie au niveau du code ou de l'API,
+
+00:08:58.580 --> 00:09:00.360
+en quelques millisecondes.
+
+00:09:00.360 --> 00:09:04.513
+Par l'écran, un seul refus suffit, pour prouver que le message s'affiche.
+
+00:09:05.513 --> 00:09:08.240
+En résumé. Quand seule la donnée change,
+
+00:09:08.240 --> 00:09:11.792
+on écrit un test paramétré, avec un nom clair pour chaque cas.
+
+00:09:12.392 --> 00:09:16.480
+Chaque test part de zéro, avec son navigateur et ses propres données.
+
+00:09:17.080 --> 00:09:20.637
+On prépare en direct quand l'écran n'est pas le sujet du test.
+
+00:09:21.237 --> 00:09:24.200
+Et on simule les pannes au lieu de les attendre.
+
+00:09:24.200 --> 00:09:27.149
+Tes tests sont maintenant variés et indépendants.
+
+00:09:27.149 --> 00:09:30.320
+Il reste à rendre leurs échecs faciles à comprendre.
+
+00:09:30.320 --> 00:09:33.838
+C'est le programme du module neuf : captures automatiques,
+
+00:09:33.838 --> 00:09:37.182
+rapports, et lecture d'un échec réel, du début à la fin.

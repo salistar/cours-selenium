@@ -1,0 +1,556 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.060
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:04.060 --> 00:00:07.080
+Ton poste est prêt, on écrit donc le premier test.
+
+00:00:07.080 --> 00:00:09.060
+Il sera court, mais complet.
+
+00:00:09.060 --> 00:00:11.720
+Et surtout, je veux que tu apprennes à lire deux choses :
+
+00:00:11.720 --> 00:00:14.480
+un résultat vert, et un résultat rouge.
+
+00:00:14.480 --> 00:00:16.297
+Le deuxième est le plus utile.
+
+00:00:17.297 --> 00:00:20.240
+Voici la page d'accueil de notre boutique.
+
+00:00:20.240 --> 00:00:22.900
+On commence toujours par regarder la page à la main,
+
+00:00:22.900 --> 00:00:25.160
+avant d'écrire une ligne de code.
+
+00:00:25.160 --> 00:00:27.621
+On n'automatise bien que ce qu'on a compris.
+
+00:00:28.221 --> 00:00:30.460
+Il y a un grand titre, Connexion.
+
+00:00:30.460 --> 00:00:33.069
+C'est lui que notre premier test va vérifier.
+
+00:00:33.669 --> 00:00:36.680
+Il y a aussi deux champs, l'e-mail et le mot de passe,
+
+00:00:36.680 --> 00:00:39.721
+puis un bouton. On les utilisera un peu plus loin.
+
+00:00:40.321 --> 00:00:43.460
+En bas, le compte d'essai est écrit sur la page.
+
+00:00:43.460 --> 00:00:46.240
+C'est un compte inventé, fait pour l'entraînement.
+
+00:00:46.240 --> 00:00:50.378
+Dans un vrai projet, un mot de passe ne doit jamais apparaître dans le code.
+
+00:00:51.378 --> 00:00:53.460
+Presque tous les tests ont la même forme,
+
+00:00:53.460 --> 00:00:54.608
+en quatre temps.
+
+00:00:55.208 --> 00:00:59.005
+On prépare : on ouvre un navigateur, on va sur la bonne page.
+
+00:00:59.605 --> 00:01:02.209
+On agit : on fait le geste que l'on veut tester.
+
+00:01:02.809 --> 00:01:07.020
+On vérifie : on compare ce que la page montre avec ce qu'on attendait.
+
+00:01:07.020 --> 00:01:09.940
+Sans cette étape, le test ne teste rien.
+
+00:01:09.940 --> 00:01:12.934
+Il serait toujours vert, même avec un site cassé.
+
+00:01:13.534 --> 00:01:15.960
+Et on nettoie : on ferme le navigateur,
+
+00:01:15.960 --> 00:01:17.940
+que le test ait réussi ou non.
+
+00:01:17.940 --> 00:01:20.620
+Quand tu relis un test, cherche ces quatre temps.
+
+00:01:20.620 --> 00:01:22.734
+S'il en manque un, il y a un problème.
+
+00:01:23.734 --> 00:01:27.300
+Un test Java est une méthode, rangée dans une classe.
+
+00:01:27.300 --> 00:01:28.936
+Regardons l'enveloppe d'abord.
+
+00:01:29.536 --> 00:01:33.080
+La ligne package dit dans quel dossier se trouve le fichier.
+
+00:01:33.080 --> 00:01:34.687
+Les deux doivent correspondre.
+
+00:01:35.287 --> 00:01:37.820
+Les imports disent d'où viennent les outils.
+
+00:01:37.820 --> 00:01:40.860
+Le premier vient de JUnit et sert à comparer.
+
+00:01:40.860 --> 00:01:42.700
+Les autres viennent de Selenium.
+
+00:01:42.700 --> 00:01:46.494
+Ton éditeur les ajoute tout seul, inutile de les apprendre.
+
+00:01:47.094 --> 00:01:49.420
+Le nom de la classe finit par Test.
+
+00:01:49.420 --> 00:01:54.324
+Ce n'est pas une décoration : Maven ne lance que les classes dont le nom suit cette règle.
+
+00:01:54.924 --> 00:01:59.300
+Enfin, l'annotation arobase Test marque la méthode à exécuter.
+
+00:01:59.300 --> 00:02:01.700
+Et le nom de la méthode raconte ce qu'on vérifie :
+
+00:02:01.700 --> 00:02:03.796
+la page de connexion s'ouvre.
+
+00:02:04.796 --> 00:02:08.815
+Et voici l'intérieur. Prends le temps de retrouver les quatre temps :
+
+00:02:08.815 --> 00:02:10.825
+préparer, agir, vérifier, nettoyer.
+
+00:02:11.424 --> 00:02:14.360
+L'adresse du site vient d'une variable d'environnement,
+
+00:02:14.360 --> 00:02:16.160
+avec une valeur par défaut.
+
+00:02:16.160 --> 00:02:19.440
+Le même test pourra donc viser un autre serveur,
+
+00:02:19.440 --> 00:02:20.858
+sans changer le code.
+
+00:02:21.458 --> 00:02:24.280
+On règle Chrome, puis on le démarre.
+
+00:02:24.280 --> 00:02:26.520
+Le mode headless veut dire sans fenêtre.
+
+00:02:26.520 --> 00:02:31.070
+On fixe aussi la taille, pour que la page ait la même forme sur toutes les machines.
+
+00:02:31.670 --> 00:02:34.932
+La méthode get ouvre la page et attend son chargement.
+
+00:02:35.532 --> 00:02:38.540
+Puis viennent deux vérifications : le titre de l'onglet,
+
+00:02:38.540 --> 00:02:40.975
+et le grand titre affiché dans la page.
+
+00:02:41.575 --> 00:02:45.340
+Enfin, quit ferme tout. Comme il est dans un bloc finally,
+
+00:02:45.340 --> 00:02:48.440
+il s'exécute même quand une vérification échoue.
+
+00:02:48.440 --> 00:02:51.001
+C'est une habitude à prendre dès le premier jour.
+
+00:02:52.001 --> 00:02:57.160
+Une précision sur la fermeture, parce que deux méthodes se ressemblent et que la question
+
+00:02:57.160 --> 00:02:58.773
+revient souvent en entretien.
+
+00:02:59.373 --> 00:03:03.040
+La méthode close ferme seulement la fenêtre active.
+
+00:03:03.040 --> 00:03:06.073
+On s'en sert quand un test ouvre un deuxième onglet.
+
+00:03:06.673 --> 00:03:09.020
+La méthode quit termine toute la session,
+
+00:03:09.020 --> 00:03:11.040
+et arrête aussi le pilote.
+
+00:03:11.040 --> 00:03:13.292
+À la fin d'un test, c'est toujours quit.
+
+00:03:14.292 --> 00:03:16.940
+Le mot assertion veut dire affirmation.
+
+00:03:16.940 --> 00:03:19.660
+Tu affirmes que le titre doit être celui-ci.
+
+00:03:19.660 --> 00:03:21.780
+Si c'est vrai, le test continue.
+
+00:03:21.780 --> 00:03:24.259
+Si c'est faux, il s'arrête et devient rouge.
+
+00:03:24.859 --> 00:03:27.060
+L'ordre des deux valeurs compte.
+
+00:03:27.060 --> 00:03:29.600
+D'abord l'attendu, ensuite l'obtenu.
+
+00:03:29.600 --> 00:03:32.220
+Si tu les inverses, le test marche encore,
+
+00:03:32.220 --> 00:03:36.160
+mais le message d'erreur dira exactement le contraire de la réalité,
+
+00:03:36.160 --> 00:03:39.635
+et la personne qui le lira cherchera au mauvais endroit.
+
+00:03:40.635 --> 00:03:46.820
+On lance avec mvn test. L'option ntp cache les centaines de lignes de téléchargement.
+
+00:03:46.820 --> 00:03:51.285
+La première fois, sois patient : Maven récupère toutes les bibliothèques.
+
+00:03:51.885 --> 00:03:53.920
+Maven compile d'abord ton fichier.
+
+00:03:53.920 --> 00:03:56.200
+S'il y a une faute de frappe dans le code,
+
+00:03:56.200 --> 00:03:57.469
+il s'arrête ici.
+
+00:03:58.069 --> 00:04:01.580
+Ensuite, chaque test apparaît avec son nom et sa durée.
+
+00:04:01.580 --> 00:04:04.660
+Le mot OK entre crochets dit que le nôtre a réussi.
+
+00:04:04.660 --> 00:04:07.200
+Le premier passage a pris plus de six secondes,
+
+00:04:07.200 --> 00:04:09.621
+parce que Selenium préparait le pilote.
+
+00:04:10.221 --> 00:04:13.440
+En bas, le bilan. Un test lancé, zéro échec,
+
+00:04:13.440 --> 00:04:17.160
+zéro erreur, zéro ignoré. Et la phrase qu'on aime :
+
+00:04:17.160 --> 00:04:20.180
+build success. Regarde toujours le nombre de tests,
+
+00:04:20.180 --> 00:04:22.840
+pas seulement la couleur. Zéro test lancé,
+
+00:04:22.840 --> 00:04:24.634
+c'est vert aussi, et c'est un piège.
+
+00:04:25.634 --> 00:04:28.768
+Passons à un vrai geste d'utilisateur : se connecter.
+
+00:04:29.368 --> 00:04:31.920
+La méthode findElement trouve un champ,
+
+00:04:31.920 --> 00:04:36.460
+ici par son identifiant. La méthode sendKeys y tape du texte,
+
+00:04:36.460 --> 00:04:38.473
+touche après touche, comme au clavier.
+
+00:04:39.073 --> 00:04:41.625
+On clique ensuite sur le bouton du formulaire.
+
+00:04:42.225 --> 00:04:46.760
+Et là, attention. Après le clic, le navigateur appelle le serveur,
+
+00:04:46.760 --> 00:04:49.640
+puis change de page. Cela prend un peu de temps.
+
+00:04:49.640 --> 00:04:52.460
+On attend donc que l'adresse contienne le mot produits,
+
+00:04:52.460 --> 00:04:54.937
+avec un maximum de cinq secondes.
+
+00:04:55.537 --> 00:04:58.100
+Alors seulement, on vérifie le titre.
+
+00:04:58.100 --> 00:05:01.360
+Sans l'attente, on risquerait de lire l'ancien titre.
+
+00:05:01.360 --> 00:05:04.148
+Tout le module cinq sera consacré à ce sujet.
+
+00:05:05.148 --> 00:05:08.700
+Avec cinq gestes, tu couvres déjà la plupart des écrans.
+
+00:05:08.700 --> 00:05:10.248
+Voyons les pièges de chacun.
+
+00:05:10.848 --> 00:05:13.160
+Écrire ajoute au texte présent.
+
+00:05:13.160 --> 00:05:15.700
+Si le champ contient déjà quelque chose,
+
+00:05:15.700 --> 00:05:17.229
+vide-le d'abord avec clear.
+
+00:05:17.829 --> 00:05:21.460
+Cliquer demande un élément visible et accessible.
+
+00:05:21.460 --> 00:05:24.401
+Selenium fait défiler la page tout seul jusqu'à lui.
+
+00:05:25.001 --> 00:05:28.440
+Lire a deux formes. Pour un titre ou un paragraphe,
+
+00:05:28.440 --> 00:05:30.720
+getText donne le texte affiché.
+
+00:05:30.720 --> 00:05:34.500
+Mais pour un champ de saisie, getText renvoie toujours du vide.
+
+00:05:34.500 --> 00:05:36.640
+Il faut demander sa propriété value.
+
+00:05:36.640 --> 00:05:39.521
+C'est l'une des surprises les plus fréquentes chez les débutants.
+
+00:05:40.521 --> 00:05:42.620
+Maintenant, on casse volontairement.
+
+00:05:42.620 --> 00:05:47.124
+Pour ce lancement réel, le test visait une adresse où aucun site ne répond.
+
+00:05:47.724 --> 00:05:50.534
+Le test est marqué de deux croix. Il est rouge.
+
+00:05:51.134 --> 00:05:53.200
+Lis la ligne d'erreur dans l'ordre.
+
+00:05:53.200 --> 00:05:56.320
+D'abord la classe, puis la méthode, puis le numéro de ligne,
+
+00:05:56.320 --> 00:05:59.220
+ici vingt. C'est la ligne où tu dois regarder.
+
+00:05:59.220 --> 00:06:02.540
+Ensuite vient la cause : la connexion a été refusée.
+
+00:06:02.540 --> 00:06:05.240
+Tu connais déjà ce message, il parle du site.
+
+00:06:05.840 --> 00:06:09.460
+Et regarde le compteur. L'échec est rangé dans Errors,
+
+00:06:09.460 --> 00:06:12.380
+pas dans Failures. La différence a un sens,
+
+00:06:12.380 --> 00:06:13.725
+voyons-la tout de suite.
+
+00:06:14.725 --> 00:06:17.620
+Maven classe les tests rouges dans deux tiroirs,
+
+00:06:17.620 --> 00:06:20.436
+et ce tri te donne déjà un début de réponse.
+
+00:06:21.036 --> 00:06:26.060
+Failure, un échec, veut dire que la comparaison a eu lieu et qu'elle est fausse.
+
+00:06:26.060 --> 00:06:30.240
+Le navigateur marche, la page est là, mais la valeur n'est pas la bonne.
+
+00:06:30.240 --> 00:06:33.595
+Soit le site a un défaut, soit ta valeur attendue est fausse.
+
+00:06:34.195 --> 00:06:38.740
+Error, une erreur, veut dire que le test s'est arrêté avant de comparer.
+
+00:06:38.740 --> 00:06:41.360
+Le site est éteint, l'élément n'existe pas,
+
+00:06:41.360 --> 00:06:43.380
+ou l'attente a dépassé son délai.
+
+00:06:43.380 --> 00:06:45.913
+Ici, on cherche ce qui a bloqué le chemin.
+
+00:06:46.913 --> 00:06:50.220
+Quand un test échoue, l'écran se remplit de texte.
+
+00:06:50.220 --> 00:06:53.707
+Voici une méthode, toujours la même, qui évite de se noyer.
+
+00:06:54.307 --> 00:06:56.720
+On part du bas. Est-ce que tout est rouge,
+
+00:06:56.720 --> 00:06:59.320
+ou seulement un test ? Si tout est rouge,
+
+00:06:59.320 --> 00:07:01.962
+c'est presque toujours l'environnement, pas ton code.
+
+00:07:02.562 --> 00:07:05.800
+Puis on regarde le tiroir, Failure ou Error,
+
+00:07:05.800 --> 00:07:09.040
+et on cherche la première ligne qui parle de tes fichiers.
+
+00:07:09.040 --> 00:07:11.680
+Les lignes internes de Java ou de JUnit,
+
+00:07:11.680 --> 00:07:12.809
+tu peux les ignorer.
+
+00:07:13.409 --> 00:07:17.060
+On lit le message en entier, même s'il est en anglais.
+
+00:07:17.060 --> 00:07:20.340
+Et enfin, on refait le geste à la main dans le navigateur.
+
+00:07:20.340 --> 00:07:22.900
+En quelques secondes, tu sais si le site a tort,
+
+00:07:22.900 --> 00:07:24.392
+ou si c'est ton test.
+
+00:07:25.392 --> 00:07:28.660
+Question. Un collègue a écrit un test qui ouvre la page,
+
+00:07:28.660 --> 00:07:31.140
+clique sur Ajouter, puis ferme le navigateur.
+
+00:07:31.140 --> 00:07:32.840
+Il est vert tous les jours.
+
+00:07:32.840 --> 00:07:35.960
+Que prouve-t-il ? A, que le produit est dans le panier.
+
+00:07:35.960 --> 00:07:38.840
+B, que le bouton existe et peut être cliqué.
+
+00:07:38.840 --> 00:07:40.375
+C, que le total est juste.
+
+00:07:40.975 --> 00:07:44.564
+Cherche les quatre temps du test, et demande-toi lequel manque.
+
+00:07:51.164 --> 00:07:53.260
+Réponse B, et rien de plus.
+
+00:07:53.260 --> 00:07:54.380
+Il manque la vérification.
+
+00:07:54.380 --> 00:07:57.260
+Si le panier ne se remplit plus jamais,
+
+00:07:57.260 --> 00:08:00.440
+ce test restera vert. C'est pire que pas de test du tout,
+
+00:08:00.440 --> 00:08:02.820
+parce qu'il donne une fausse confiance.
+
+00:08:02.820 --> 00:08:04.980
+A et C demandent chacune une assertion,
+
+00:08:04.980 --> 00:08:07.089
+sur le compteur ou sur le total.
+
+00:08:08.089 --> 00:08:10.500
+À toi d'écrire ton deuxième test.
+
+00:08:10.500 --> 00:08:12.820
+Le menu de la boutique contient trois liens.
+
+00:08:12.820 --> 00:08:16.240
+Vérifie leur texte et leur ordre avec une seule assertion.
+
+00:08:16.240 --> 00:08:19.300
+Un indice : la méthode findElements, au pluriel,
+
+00:08:19.300 --> 00:08:22.340
+renvoie une liste. Et si elle ne trouve rien,
+
+00:08:22.340 --> 00:08:24.494
+elle renvoie une liste vide, sans erreur.
+
+00:08:25.094 --> 00:08:27.620
+Mets la vidéo en pause et essaie vraiment.
+
+00:08:27.620 --> 00:08:29.473
+La correction arrive juste après.
+
+00:08:34.473 --> 00:08:38.060
+Voici une solution. Elle fait partie des corrigés du projet,
+
+00:08:38.060 --> 00:08:40.782
+avec des outils que tu découvriras bientôt.
+
+00:08:41.382 --> 00:08:44.420
+On récupère tous les liens placés dans la navigation,
+
+00:08:44.420 --> 00:08:47.060
+puis on transforme chaque élément en texte.
+
+00:08:47.060 --> 00:08:49.642
+On obtient une liste de trois textes.
+
+00:08:50.242 --> 00:08:52.440
+Et on compare la liste entière.
+
+00:08:52.440 --> 00:08:56.560
+D'un seul coup, on vérifie le nombre, le texte et l'ordre.
+
+00:08:56.560 --> 00:09:00.160
+L'erreur fréquente serait de vérifier seulement qu'il y a trois liens.
+
+00:09:00.160 --> 00:09:03.574
+Un menu avec un mauvais texte passerait sans que personne ne le voie.
+
+00:09:04.574 --> 00:09:06.800
+Voilà, tu as écrit de vrais tests.
+
+00:09:06.800 --> 00:09:09.140
+Souviens-toi des quatre temps : préparer,
+
+00:09:09.140 --> 00:09:10.827
+agir, vérifier, nettoyer.
+
+00:09:11.427 --> 00:09:14.847
+Un test sans assertion ne teste rien, même s'il est vert.
+
+00:09:15.447 --> 00:09:18.020
+Failure signale une valeur différente,
+
+00:09:18.020 --> 00:09:20.264
+Error signale un test interrompu.
+
+00:09:20.264 --> 00:09:22.969
+Ce tri t'oriente dès la première seconde.
+
+00:09:23.569 --> 00:09:27.060
+Et on lit un échec calmement, en partant du bas.
+
+00:09:27.060 --> 00:09:31.280
+Dans le module quatre, on s'attaque à la question que tout le monde se pose :
+
+00:09:31.280 --> 00:09:33.620
+comment désigner un élément de façon stable,
+
+00:09:33.620 --> 00:09:37.153
+pour que le test ne casse pas à chaque changement de la page ?

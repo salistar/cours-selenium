@@ -1,0 +1,544 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.220
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:04.220 --> 00:00:06.040
+Jusqu'ici, nos tests contiennent tout :
+
+00:00:06.040 --> 00:00:09.780
+les sélecteurs, les attentes, les gestes et les vérifications.
+
+00:00:09.780 --> 00:00:11.620
+Avec trois tests, ça passe.
+
+00:00:11.620 --> 00:00:15.500
+Avec deux cents, un simple identifiant qui change te coûte une journée.
+
+00:00:15.500 --> 00:00:16.759
+On va ranger tout ça.
+
+00:00:17.759 --> 00:00:21.140
+Lis ce test. Il fonctionne, il est même correct.
+
+00:00:21.140 --> 00:00:23.920
+Mais essaie de dire en une phrase ce qu'il vérifie.
+
+00:00:23.920 --> 00:00:25.323
+Pas facile, n'est-ce pas ?
+
+00:00:25.923 --> 00:00:27.875
+D'abord, une attente sur la liste.
+
+00:00:28.475 --> 00:00:30.660
+Puis un clic, et encore une attente.
+
+00:00:31.259 --> 00:00:34.980
+Et enfin la vérification, cachée derrière un sélecteur.
+
+00:00:34.980 --> 00:00:37.700
+L'histoire est simple : j'ajoute un clavier,
+
+00:00:37.700 --> 00:00:40.580
+le total vaut quarante-neuf euros quatre-vingt-dix.
+
+00:00:40.580 --> 00:00:42.420
+Mais elle est noyée dans les détails techniques.
+
+00:00:42.420 --> 00:00:45.720
+Et ces mêmes lignes seront copiées dans dix autres tests,
+
+00:00:45.720 --> 00:00:49.758
+avec les mêmes sélecteurs, et les mêmes erreurs à corriger dix fois.
+
+00:00:50.758 --> 00:00:54.580
+La solution s'appelle le Page Object, un objet page.
+
+00:00:54.580 --> 00:00:57.746
+L'idée est simple : une page du site, une classe Java.
+
+00:00:58.346 --> 00:01:00.920
+La classe connaît les détails : les sélecteurs,
+
+00:01:00.920 --> 00:01:03.900
+les attentes, les clics. À l'extérieur,
+
+00:01:03.900 --> 00:01:06.760
+elle propose seulement des actions que tout le monde comprend :
+
+00:01:06.760 --> 00:01:09.360
+ouvrir, chercher, ajouter, vider.
+
+00:01:09.360 --> 00:01:13.046
+Le test raconte l'histoire, la page s'occupe de la technique.
+
+00:01:14.046 --> 00:01:17.634
+Voici l'organisation de notre projet, en quatre étages.
+
+00:01:18.234 --> 00:01:21.873
+Tout à gauche, le test. Il ne contient aucun sélecteur.
+
+00:01:21.873 --> 00:01:24.992
+Si tu y vois un By, quelque chose est mal rangé.
+
+00:01:25.592 --> 00:01:28.240
+Il parle aux pages, une classe pour les produits,
+
+00:01:28.240 --> 00:01:29.388
+une autre pour le panier.
+
+00:01:29.988 --> 00:01:34.562
+Ce que toutes les pages savent faire est placé dans une classe commune, Page Base.
+
+00:01:35.162 --> 00:01:38.620
+Et c'est elle, avec les pages, qui parle à Selenium.
+
+00:01:38.620 --> 00:01:42.620
+Le jour où un identifiant change, on corrige une ligne dans une page,
+
+00:01:42.620 --> 00:01:45.795
+et les dix tests qui l'utilisent sont réparés d'un coup.
+
+00:01:46.795 --> 00:01:50.810
+Commençons par la base. Elle contient ce dont toutes les pages ont besoin.
+
+00:01:51.410 --> 00:01:53.480
+Le navigateur et l'attente.
+
+00:01:53.480 --> 00:01:56.589
+Ils sont donnés une seule fois, à la création de la page.
+
+00:01:57.189 --> 00:02:00.260
+La méthode aller ouvre un chemin du site.
+
+00:02:00.260 --> 00:02:02.200
+L'adresse complète vient de la configuration,
+
+00:02:02.200 --> 00:02:03.929
+à un seul endroit.
+
+00:02:04.529 --> 00:02:08.560
+Et la méthode visible, toute petite, mais très utilisée.
+
+00:02:08.560 --> 00:02:10.760
+Elle attend un élément, puis le rend.
+
+00:02:10.760 --> 00:02:15.240
+Grâce à elle, presque toutes les lectures du projet sont protégées contre les délais,
+
+00:02:15.240 --> 00:02:17.118
+sans que personne n'ait à y penser.
+
+00:02:18.118 --> 00:02:20.520
+Voici un extrait de la page des produits.
+
+00:02:20.520 --> 00:02:21.835
+Elle hérite de la base.
+
+00:02:22.435 --> 00:02:24.320
+En haut, les localisateurs.
+
+00:02:24.320 --> 00:02:27.620
+Ils sont privés : personne d'autre ne peut les utiliser.
+
+00:02:27.620 --> 00:02:30.260
+Et ce sont des descriptions, pas des éléments.
+
+00:02:30.260 --> 00:02:34.085
+Souviens-toi du module précédent, une description n'est jamais périmée.
+
+00:02:34.685 --> 00:02:39.000
+La méthode ouvrir ne rend la main que lorsque la liste est remplie.
+
+00:02:39.000 --> 00:02:43.524
+Tous les tests qui l'appellent sont donc protégés du délai de quatre cents millisecondes.
+
+00:02:44.124 --> 00:02:48.640
+La méthode ajouter clique, puis attend le message de confirmation.
+
+00:02:48.640 --> 00:02:51.560
+Elle ne se termine que quand l'action est vraiment finie.
+
+00:02:51.560 --> 00:02:54.480
+C'est la règle la plus importante de ce module.
+
+00:02:55.480 --> 00:02:57.840
+Et voilà le test, une fois rangé.
+
+00:02:57.840 --> 00:03:00.689
+Il en fait plus qu'avant, et pourtant il se lit d'une traite.
+
+00:03:01.289 --> 00:03:03.780
+J'ouvre les produits, j'ajoute un clavier,
+
+00:03:03.780 --> 00:03:06.000
+une souris, et encore un clavier.
+
+00:03:06.000 --> 00:03:09.070
+Les appels s'enchaînent, parce que chaque action rend la page.
+
+00:03:09.670 --> 00:03:10.846
+J'ouvre le panier.
+
+00:03:11.446 --> 00:03:14.380
+Je vérifie les deux lignes, puis le total.
+
+00:03:14.380 --> 00:03:16.660
+D'où vient cent dix-neuf euros soixante-dix ?
+
+00:03:16.660 --> 00:03:18.480
+De deux fois quarante-neuf quatre-vingt-dix,
+
+00:03:18.480 --> 00:03:21.880
+plus dix-neuf quatre-vingt-dix, calculé à la main.
+
+00:03:21.880 --> 00:03:24.900
+Ne recopie jamais la valeur affichée par le site :
+
+00:03:24.900 --> 00:03:27.865
+si le site se trompe, ton test se tromperait avec lui.
+
+00:03:28.865 --> 00:03:30.630
+On lance la classe du panier.
+
+00:03:30.630 --> 00:03:33.219
+Quatre règles du métier, quatre tests verts.
+
+00:03:33.819 --> 00:03:36.860
+Regarde les noms. Même sans connaître Java,
+
+00:03:36.860 --> 00:03:38.520
+tu comprends ce que fait la boutique :
+
+00:03:38.520 --> 00:03:41.580
+un produit épuisé ne peut pas être ajouté,
+
+00:03:41.580 --> 00:03:44.420
+le total additionne les lignes et les quantités.
+
+00:03:44.420 --> 00:03:47.719
+Cette liste devient une documentation vivante du produit.
+
+00:03:48.319 --> 00:03:51.290
+C'est l'annotation Display Name qui donne ces phrases.
+
+00:03:51.290 --> 00:03:54.840
+Écris-les comme une règle, pas comme une action technique.
+
+00:03:54.840 --> 00:03:59.070
+Le jour où l'une devient rouge, tout le monde saura quelle promesse n'est plus tenue.
+
+00:04:00.070 --> 00:04:02.320
+La question revient toujours en équipe :
+
+00:04:02.320 --> 00:04:03.827
+ce code, je le mets où ?
+
+00:04:04.427 --> 00:04:06.720
+Dans la page, tout ce qui dépend de l'écran :
+
+00:04:06.720 --> 00:04:10.800
+les localisateurs, les attentes, les actions et les lectures.
+
+00:04:10.800 --> 00:04:13.496
+Une lecture rend une valeur, elle ne juge pas.
+
+00:04:14.096 --> 00:04:16.680
+Dans le test, ce qui dépend du métier :
+
+00:04:16.680 --> 00:04:19.580
+l'histoire, les données et les vérifications.
+
+00:04:19.580 --> 00:04:22.320
+Si tu mets une assertion dans la méthode ajouter,
+
+00:04:22.320 --> 00:04:25.320
+tu ne pourras plus t'en servir pour tester un refus.
+
+00:04:25.320 --> 00:04:28.232
+La page peut seulement vérifier qu'elle est bien chargée.
+
+00:04:29.232 --> 00:04:34.172
+Voici quatre règles simples, faciles à contrôler quand tu relis le code d'un collègue.
+
+00:04:34.772 --> 00:04:36.892
+Un nom de méthode dit une intention.
+
+00:04:36.892 --> 00:04:40.060
+Connecter, c'est bien. Cliquer sur le bouton bleu,
+
+00:04:40.060 --> 00:04:43.137
+c'est mal, parce que le bouton sera peut-être vert demain.
+
+00:04:43.737 --> 00:04:45.600
+Une action attend son effet.
+
+00:04:45.600 --> 00:04:48.860
+Quand ajouter se termine, le produit est dans le panier.
+
+00:04:48.860 --> 00:04:51.112
+Celui qui l'appelle n'a rien à attendre.
+
+00:04:51.712 --> 00:04:54.460
+Quand une action mène à une autre page,
+
+00:04:54.460 --> 00:04:56.340
+elle rend l'objet de cette page.
+
+00:04:56.340 --> 00:04:58.500
+Ainsi, connecter rend la page des produits,
+
+00:04:58.500 --> 00:05:02.050
+et l'éditeur te propose tout de suite les bonnes méthodes.
+
+00:05:02.651 --> 00:05:05.860
+Enfin, un morceau d'écran répété, comme une ligne de panier,
+
+00:05:05.860 --> 00:05:08.047
+mérite sa propre petite classe.
+
+00:05:09.047 --> 00:05:11.260
+Voyons justement ce composant.
+
+00:05:11.260 --> 00:05:13.440
+Il ne représente pas une page entière,
+
+00:05:13.440 --> 00:05:15.029
+mais une seule ligne du panier.
+
+00:05:15.629 --> 00:05:19.312
+Il reçoit sa racine, c'est-à-dire l'élément qui entoure la ligne.
+
+00:05:19.912 --> 00:05:22.580
+Toutes ses recherches partent de cette racine.
+
+00:05:22.580 --> 00:05:25.660
+Le nom et le montant viennent donc toujours de la même ligne,
+
+00:05:25.660 --> 00:05:26.987
+on ne peut pas les mélanger.
+
+00:05:27.587 --> 00:05:31.100
+Et la page rend une liste de lignes, prête à être parcourue.
+
+00:05:31.100 --> 00:05:34.440
+Une limite à connaître : ici, on garde un élément,
+
+00:05:34.440 --> 00:05:37.980
+et non une description. Si le panier se redessine,
+
+00:05:37.980 --> 00:05:39.480
+il faut redemander la liste.
+
+00:05:40.480 --> 00:05:42.760
+Faisons un exercice de pensée.
+
+00:05:42.760 --> 00:05:46.300
+Demain, l'équipe renomme l'identifiant du bouton Vider le panier.
+
+00:05:46.300 --> 00:05:47.381
+Que se passe-t-il ?
+
+00:05:47.981 --> 00:05:49.980
+Le test échoue, c'est normal.
+
+00:05:49.980 --> 00:05:52.820
+Tu ouvres la page du panier, tu corriges une seule ligne,
+
+00:05:52.820 --> 00:05:53.940
+et tu relances.
+
+00:05:54.540 --> 00:05:56.960
+Tous les tests qui vident le panier sont réparés,
+
+00:05:56.960 --> 00:05:58.380
+sans qu'on touche à aucun d'eux.
+
+00:05:58.380 --> 00:06:02.820
+Sans Page Object, il aurait fallu chercher cet identifiant dans tous les fichiers,
+
+00:06:02.820 --> 00:06:05.080
+avec le risque d'en oublier un.
+
+00:06:05.080 --> 00:06:08.200
+C'est exactement pour ce moment que l'on range son code.
+
+00:06:08.200 --> 00:06:12.360
+Et c'est aussi un bon argument face à une équipe qui trouve que toutes ces classes prennent
+
+00:06:12.360 --> 00:06:13.318
+du temps à écrire.
+
+00:06:14.318 --> 00:06:17.420
+Voici la même situation, jouée pour de vrai.
+
+00:06:17.420 --> 00:06:23.210
+Dans la page du panier, le repère du total a été remplacé par un mot qui n'existe pas dans le site.
+
+00:06:23.810 --> 00:06:27.620
+Le test a duré plus de sept secondes, au lieu de deux.
+
+00:06:27.620 --> 00:06:32.033
+Un test qui devient soudain lent attend souvent quelque chose qui n'existe plus.
+
+00:06:32.633 --> 00:06:36.660
+Le message donne le sélecteur exact, recopié tel quel.
+
+00:06:36.660 --> 00:06:40.460
+Tu le cherches dans ton projet, et tu ne trouves qu'un seul fichier.
+
+00:06:40.460 --> 00:06:42.960
+On remet le bon mot, on relance, c'est vert.
+
+00:06:42.960 --> 00:06:45.460
+Voilà ce que t'apporte un code bien rangé :
+
+00:06:45.460 --> 00:06:48.145
+une panne claire, et une réparation d'une minute.
+
+00:06:49.145 --> 00:06:53.309
+Le modèle est simple, mais les mêmes erreurs reviennent dans beaucoup de projets.
+
+00:06:53.909 --> 00:06:56.424
+La classe de mille lignes, qui contient tout.
+
+00:06:56.424 --> 00:06:58.447
+Découpe-la en pages et en composants.
+
+00:06:59.047 --> 00:07:00.960
+Les localisateurs publics.
+
+00:07:00.960 --> 00:07:04.581
+Dès qu'un test s'en sert, tu perds tout l'avantage du rangement.
+
+00:07:05.181 --> 00:07:10.511
+Les assertions dans les pages, qui rendent une méthode inutilisable dans un autre contexte.
+
+00:07:11.111 --> 00:07:15.200
+Et enfin Page Factory, avec son annotation Find By.
+
+00:07:15.200 --> 00:07:17.960
+Ce n'est pas une faute, et tu la croiseras souvent.
+
+00:07:17.960 --> 00:07:21.060
+Mais les attentes et les paramètres y sont moins naturels.
+
+00:07:21.060 --> 00:07:24.160
+Dans un projet neuf, préfère de simples objets By.
+
+00:07:24.160 --> 00:07:27.261
+Dans un projet existant, inutile de tout réécrire.
+
+00:07:28.261 --> 00:07:30.020
+Petite question de rangement.
+
+00:07:30.020 --> 00:07:33.540
+Tu veux vérifier que le total vaut cent dix-neuf euros soixante-dix.
+
+00:07:33.540 --> 00:07:35.260
+Où places-tu l'assertion ?
+
+00:07:35.260 --> 00:07:38.280
+A, dans la page du panier, au moment de l'ouvrir.
+
+00:07:38.280 --> 00:07:41.609
+B, dans la base commune. C, dans la méthode de test.
+
+00:07:42.209 --> 00:07:44.720
+Demande-toi qui connaît le contenu du panier :
+
+00:07:44.720 --> 00:07:47.692
+la page, ou l'histoire racontée par le test ?
+
+00:07:54.292 --> 00:07:58.980
+Réponse C. Seul le test sait qu'on a acheté deux claviers et une souris.
+
+00:07:58.980 --> 00:08:03.380
+Si l'assertion était dans ouvrir, on ne pourrait plus ouvrir un panier avec un autre
+
+00:08:03.380 --> 00:08:07.780
+contenu. Et dans la base commune, elle s'appliquerait à toutes les pages,
+
+00:08:07.780 --> 00:08:09.334
+même à la page de connexion.
+
+00:08:10.334 --> 00:08:12.540
+À toi d'écrire la page de connexion.
+
+00:08:12.540 --> 00:08:15.400
+Elle a trois localisateurs et deux méthodes.
+
+00:08:15.400 --> 00:08:18.700
+La première, envoyer, remplit le formulaire et clique.
+
+00:08:18.700 --> 00:08:20.887
+La seconde, connecter, appelle la première,
+
+00:08:20.887 --> 00:08:23.640
+attend la page des produits, et la rend.
+
+00:08:23.640 --> 00:08:25.726
+Et explique pourquoi on a besoin des deux.
+
+00:08:26.326 --> 00:08:31.040
+Mets la vidéo en pause. C'est l'étape la plus formatrice du deuxième TP.
+
+00:08:36.040 --> 00:08:38.046
+La méthode envoyer reste neutre.
+
+00:08:38.046 --> 00:08:40.960
+Elle ne sait pas si la connexion va réussir,
+
+00:08:40.960 --> 00:08:42.940
+et elle rend la même page.
+
+00:08:42.940 --> 00:08:45.586
+On s'en servira pour tester un mauvais mot de passe.
+
+00:08:46.186 --> 00:08:48.644
+La méthode connecter raconte une réussite.
+
+00:08:48.644 --> 00:08:52.220
+Elle attend la bonne adresse, et rend la page d'arrivée.
+
+00:08:52.220 --> 00:08:54.720
+Deux méthodes, parce qu'il y a deux intentions,
+
+00:08:54.720 --> 00:08:57.240
+et que chacune attend un résultat différent.
+
+00:08:57.240 --> 00:09:02.482
+Une seule méthode qui rendrait vrai ou faux ne dirait jamais pourquoi la connexion a échoué.
+
+00:09:03.482 --> 00:09:07.580
+Voilà ton projet rangé. Une page du site correspond à une classe,
+
+00:09:07.580 --> 00:09:09.622
+avec des localisateurs privés.
+
+00:09:10.222 --> 00:09:12.620
+Le test raconte une histoire et vérifie,
+
+00:09:12.620 --> 00:09:14.949
+la page fait le travail technique.
+
+00:09:15.549 --> 00:09:17.380
+Chaque action attend son propre effet,
+
+00:09:17.380 --> 00:09:19.908
+donc personne n'ajoute d'attente ailleurs.
+
+00:09:20.508 --> 00:09:23.020
+Et quand l'écran change, tu corriges une ligne.
+
+00:09:23.020 --> 00:09:25.880
+Reste une question : d'où viennent les données ?
+
+00:09:25.880 --> 00:09:28.740
+Trois mots de passe faux, est-ce trois tests à recopier ?
+
+00:09:28.740 --> 00:09:31.980
+Non. Dans le module huit, on parle de données de test,
+
+00:09:31.980 --> 00:09:34.157
+de tests paramétrés, et d'isolation.

@@ -1,0 +1,538 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.260
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:04.260 --> 00:00:08.700
+Un test rouge sans explication, c'est du temps perdu pour toute l'équipe.
+
+00:00:08.700 --> 00:00:12.960
+Dans ce module, on fait en sorte que chaque échec arrive avec ses preuves.
+
+00:00:12.960 --> 00:00:15.200
+Puis on mène ensemble une vraie enquête,
+
+00:00:15.200 --> 00:00:17.566
+du message d'erreur jusqu'à la décision.
+
+00:00:18.566 --> 00:00:22.400
+Imagine : il est huit heures, la série de la nuit a un test rouge,
+
+00:00:22.400 --> 00:00:26.639
+et la page n'existe plus. De quoi as-tu besoin pour comprendre ?
+
+00:00:27.239 --> 00:00:31.240
+D'abord une image. Très souvent, elle donne déjà la direction :
+
+00:00:31.240 --> 00:00:33.601
+mauvaise page, bannière, message d'erreur.
+
+00:00:34.201 --> 00:00:39.051
+Ensuite le code HTML, pour vérifier un sélecteur qui ne trouvait rien.
+
+00:00:39.651 --> 00:00:43.064
+L'adresse affichée, qui dit si le test était au bon endroit.
+
+00:00:43.664 --> 00:00:46.540
+Et bien sûr, le message et le numéro de ligne,
+
+00:00:46.540 --> 00:00:49.780
+que JUnit te donne déjà. Selenium, lui,
+
+00:00:49.780 --> 00:00:52.180
+n'enregistre ni vidéo, ni trace.
+
+00:00:52.180 --> 00:00:54.300
+C'est donc à nous de préparer ces preuves,
+
+00:00:54.300 --> 00:00:56.785
+et on ne le fait qu'une fois, au bon endroit.
+
+00:00:57.785 --> 00:01:01.720
+Voici la méthode, placée dans l'extension du module précédent,
+
+00:01:01.720 --> 00:01:03.573
+celle qui fournit le navigateur.
+
+00:01:04.173 --> 00:01:08.440
+Elle crée un dossier, puis fabrique un nom avec la classe et la méthode.
+
+00:01:08.440 --> 00:01:12.301
+En ouvrant le dossier, tu sais tout de suite quel test est concerné.
+
+00:01:12.901 --> 00:01:15.440
+La capture est une seule instruction.
+
+00:01:15.440 --> 00:01:17.640
+On demande l'image sous forme d'octets,
+
+00:01:17.640 --> 00:01:19.367
+puis on l'écrit dans un fichier.
+
+00:01:19.967 --> 00:01:22.717
+On ajoute le code HTML de la page.
+
+00:01:23.317 --> 00:01:27.100
+Et on donne la même image à Allure, notre outil de rapport.
+
+00:01:27.100 --> 00:01:29.200
+Aucun test n'a été modifié.
+
+00:01:29.200 --> 00:01:33.144
+Tous en profitent, y compris ceux que tes collègues écriront le mois prochain.
+
+00:01:34.144 --> 00:01:36.040
+À quel moment prendre la photo ?
+
+00:01:36.040 --> 00:01:37.581
+C'est le piège le plus courant.
+
+00:01:38.181 --> 00:01:39.683
+On ouvre, on exécute.
+
+00:01:40.283 --> 00:01:42.840
+S'il y a un échec, on capture tout de suite,
+
+00:01:42.840 --> 00:01:45.011
+pendant que la page est encore là.
+
+00:01:45.611 --> 00:01:47.840
+Et seulement après, on ferme.
+
+00:01:47.840 --> 00:01:51.240
+Beaucoup de projets ferment le navigateur dans une méthode de nettoyage,
+
+00:01:51.240 --> 00:01:53.800
+puis essaient de prendre la photo plus tard.
+
+00:01:53.800 --> 00:01:56.540
+À ce moment là, la session n'existe plus.
+
+00:01:56.540 --> 00:01:59.900
+Au lieu de la capture, tu obtiens une deuxième erreur,
+
+00:01:59.900 --> 00:02:02.580
+no such session, qui cache la première.
+
+00:02:02.580 --> 00:02:05.080
+Une seule classe doit donc s'occuper des deux :
+
+00:02:05.080 --> 00:02:06.334
+capturer, puis fermer.
+
+00:02:07.334 --> 00:02:10.380
+Place à l'enquête. Voici une exécution réelle,
+
+00:02:10.380 --> 00:02:12.880
+avec quatorze tests et un échec.
+
+00:02:12.880 --> 00:02:15.893
+Applique la méthode du module trois : on part du bas.
+
+00:02:16.493 --> 00:02:18.760
+Un seul échec sur quatorze.
+
+00:02:18.760 --> 00:02:21.620
+L'environnement va bien, le problème est localisé.
+
+00:02:21.620 --> 00:02:25.230
+Et il est rangé dans Failures, donc la page a répondu.
+
+00:02:25.830 --> 00:02:30.140
+La ligne à ouvrir est la quarante-huitième du test du panier.
+
+00:02:30.140 --> 00:02:33.140
+Le test attendait cent vingt euros soixante-dix,
+
+00:02:33.140 --> 00:02:35.918
+la page affichait cent dix-neuf soixante-dix.
+
+00:02:36.518 --> 00:02:40.500
+Et tout en haut, notre extension annonce qu'elle a enregistré des preuves.
+
+00:02:40.500 --> 00:02:42.540
+La question est maintenant : qui a raison,
+
+00:02:42.540 --> 00:02:44.178
+le test, ou le site ?
+
+00:02:45.178 --> 00:02:47.340
+On ouvre l'image enregistrée.
+
+00:02:47.340 --> 00:02:49.520
+La page est la bonne, elle est complète,
+
+00:02:49.520 --> 00:02:51.098
+il n'y a pas de message d'erreur.
+
+00:02:51.698 --> 00:02:54.900
+Deux claviers pour quatre-vingt-dix-neuf euros quatre-vingts,
+
+00:02:54.900 --> 00:02:57.239
+une souris pour dix-neuf quatre-vingt-dix.
+
+00:02:57.839 --> 00:03:01.280
+Total affiché : cent dix-neuf euros soixante-dix.
+
+00:03:01.280 --> 00:03:04.900
+Prends une calculatrice. Deux fois quarante-neuf quatre-vingt-dix,
+
+00:03:04.900 --> 00:03:08.740
+plus dix-neuf quatre-vingt-dix, cela fait bien cent dix-neuf soixante-dix.
+
+00:03:08.740 --> 00:03:11.180
+Le site a raison. C'est la valeur attendue,
+
+00:03:11.180 --> 00:03:13.040
+dans le test, qui est fausse.
+
+00:03:13.040 --> 00:03:15.226
+On corrige le test, et on relance.
+
+00:03:16.226 --> 00:03:18.360
+Cette enquête suit toujours le même chemin,
+
+00:03:18.360 --> 00:03:20.819
+et tu peux l'afficher près de ton écran.
+
+00:03:21.419 --> 00:03:24.579
+Tu lis le message et la ligne, puis tu ouvres la capture.
+
+00:03:25.179 --> 00:03:27.500
+La page est-elle dans le bon état ?
+
+00:03:27.500 --> 00:03:30.960
+Si elle affiche encore Chargement, ou une erreur du serveur,
+
+00:03:30.960 --> 00:03:34.256
+cherche du côté de l'attente, des données ou de l'environnement.
+
+00:03:34.856 --> 00:03:39.540
+Si la page est bonne, vérifie la valeur attendue avec la règle du métier.
+
+00:03:39.540 --> 00:03:42.060
+Pas avec ton intuition, avec la règle.
+
+00:03:42.060 --> 00:03:44.453
+Si l'attendu est faux, corrige le test.
+
+00:03:45.053 --> 00:03:48.820
+Et s'il est juste, bravo, ton test vient de trouver un défaut.
+
+00:03:48.820 --> 00:03:51.104
+Tu ouvres un ticket, avec la capture.
+
+00:03:52.104 --> 00:03:54.900
+Parfois, tu devras lire le rapport complet,
+
+00:03:54.900 --> 00:03:57.480
+rangé dans le dossier surefire reports.
+
+00:03:57.480 --> 00:04:01.100
+Il contient une pile d'appels, stack trace en anglais.
+
+00:04:01.100 --> 00:04:03.801
+Elle fait peur, mais elle se lit en dix secondes.
+
+00:04:04.401 --> 00:04:06.708
+En haut, le test concerné et le message.
+
+00:04:07.308 --> 00:04:09.280
+Ensuite, des lignes de JUnit.
+
+00:04:09.280 --> 00:04:10.945
+Ce n'est pas ton code, passe.
+
+00:04:11.545 --> 00:04:14.240
+Et voilà la première ligne qui parle de ta boutique,
+
+00:04:14.240 --> 00:04:16.500
+avec le fichier et le numéro.
+
+00:04:16.500 --> 00:04:18.540
+C'est la seule qui t'intéresse.
+
+00:04:18.540 --> 00:04:20.880
+Cherche toujours ton propre nom de paquet,
+
+00:04:20.880 --> 00:04:23.147
+ici boutique, et ignore le reste.
+
+00:04:24.147 --> 00:04:27.940
+Une page peut sembler parfaite et cacher une erreur de programme.
+
+00:04:27.940 --> 00:04:31.680
+L'utilisateur ne voit rien, mais une fonction est peut-être morte.
+
+00:04:31.680 --> 00:04:34.205
+Avec BiDi, on peut l'entendre.
+
+00:04:34.805 --> 00:04:38.160
+Avant d'ouvrir la page, on s'abonne aux erreurs JavaScript,
+
+00:04:38.160 --> 00:04:40.760
+et on les range dans une liste.
+
+00:04:40.760 --> 00:04:42.700
+Le type de cette liste est particulier,
+
+00:04:42.700 --> 00:04:46.623
+parce que les événements arrivent depuis un autre fil d'exécution.
+
+00:04:47.223 --> 00:04:50.060
+Puis on fait un parcours normal, un achat,
+
+00:04:50.060 --> 00:04:51.209
+puis un panier vidé.
+
+00:04:51.809 --> 00:04:53.831
+À la fin, la liste doit être vide.
+
+00:04:53.831 --> 00:04:56.760
+Ajoute ce contrôle à un ou deux grands parcours,
+
+00:04:56.760 --> 00:04:59.609
+et tu verras ce que les autres tests ne voient pas.
+
+00:05:00.609 --> 00:05:02.740
+La console, c'est bien pour toi.
+
+00:05:02.740 --> 00:05:05.300
+Pour partager avec l'équipe, il faut une page.
+
+00:05:05.900 --> 00:05:10.160
+Maven sait la fabriquer, à partir des résultats déjà enregistrés,
+
+00:05:10.160 --> 00:05:13.840
+sans relancer les tests. Attention à l'interprétation :
+
+00:05:13.840 --> 00:05:17.600
+ici, build success veut dire que le rapport est fabriqué.
+
+00:05:17.600 --> 00:05:20.544
+Ton rapport peut très bien contenir des tests rouges.
+
+00:05:21.144 --> 00:05:24.240
+On ouvre ensuite le fichier dans le navigateur.
+
+00:05:24.240 --> 00:05:29.757
+Pas de serveur, pas de compte, une simple page HTML que tu peux joindre à un message.
+
+00:05:30.757 --> 00:05:33.265
+Voici ce rapport, pour notre série rouge.
+
+00:05:33.865 --> 00:05:37.240
+En haut, le résumé : quatorze tests, zéro erreur,
+
+00:05:37.240 --> 00:05:40.750
+un échec, quatre-vingt-douze virgule neuf pour cent de réussite.
+
+00:05:41.350 --> 00:05:43.360
+En bas, une ligne par classe.
+
+00:05:43.360 --> 00:05:45.620
+La classe du panier est marquée en échec,
+
+00:05:45.620 --> 00:05:50.220
+avec ses quatre tests. C'est sobre, mais c'est suffisant pour un petit projet.
+
+00:05:50.220 --> 00:05:54.040
+Une remarque de méthode : un taux de réussite ne veut rien dire tout seul.
+
+00:05:54.040 --> 00:05:59.089
+Un seul échec sur le paiement peut être plus grave que dix échecs sur une page d'aide.
+
+00:06:00.089 --> 00:06:04.180
+Pour aller plus loin, il y a Allure, un outil libre très utilisé.
+
+00:06:04.180 --> 00:06:06.764
+Voici la même série, avec la même erreur.
+
+00:06:07.364 --> 00:06:11.725
+En haut, les totaux, et la place pour les tests instables et les tests relancés.
+
+00:06:12.325 --> 00:06:16.400
+En dessous, l'arbre des tests, avec leurs noms en français et leur durée.
+
+00:06:16.400 --> 00:06:18.961
+En un clic, tu ouvres celui qui est rouge.
+
+00:06:19.561 --> 00:06:23.580
+Un conseil pratique : n'ouvre pas ce rapport par un double clic,
+
+00:06:23.580 --> 00:06:29.100
+il resterait sur Loading. Le navigateur interdit à une page locale de lire d'autres fichiers.
+
+00:06:29.100 --> 00:06:35.007
+La commande mvn, allure, deux points, serve lance un petit serveur et ouvre la page pour toi.
+
+00:06:36.007 --> 00:06:38.740
+Voici le détail du test rouge.
+
+00:06:38.740 --> 00:06:42.647
+Les informations sur la machine ont été masquées pour cette capture.
+
+00:06:43.247 --> 00:06:45.345
+En haut, le message : attendu, obtenu.
+
+00:06:45.945 --> 00:06:48.980
+Et plus bas, les pièces jointes ajoutées par notre extension :
+
+00:06:48.980 --> 00:06:52.762
+la capture au moment de l'échec, et l'adresse de la page.
+
+00:06:53.363 --> 00:06:56.380
+La pile d'appels est là aussi, un peu plus bas,
+
+00:06:56.380 --> 00:07:01.120
+dans le corps du test. Un développeur qui n'a jamais lancé tes tests peut comprendre
+
+00:07:01.120 --> 00:07:03.240
+le problème avec ce seul écran.
+
+00:07:03.240 --> 00:07:06.344
+C'est le but d'un bon rapport : éviter une réunion.
+
+00:07:07.344 --> 00:07:10.896
+Alors, lequel choisir ? Cela dépend de la personne qui lit.
+
+00:07:11.496 --> 00:07:13.300
+Pour toi, la console suffit.
+
+00:07:13.300 --> 00:07:16.032
+Pour un collègue, la page de Maven fait l'affaire.
+
+00:07:16.632 --> 00:07:19.971
+Pour une équipe entière, avec des captures et un historique,
+
+00:07:19.971 --> 00:07:20.737
+prends Allure.
+
+00:07:21.337 --> 00:07:24.900
+Et il existe un quatrième lecteur, qui n'est pas humain :
+
+00:07:24.900 --> 00:07:30.680
+le serveur d'intégration. Lui, il lit les fichiers XML que Maven écrit à chaque lancement.
+
+00:07:30.680 --> 00:07:32.716
+On s'en servira dans le module douze.
+
+00:07:33.716 --> 00:07:36.720
+Voici un petit défaut caché dans notre extension.
+
+00:07:36.720 --> 00:07:39.580
+Un test paramétré échoue sur trois lignes de données,
+
+00:07:39.580 --> 00:07:42.880
+mais dans le dossier, il n'y a qu'une seule capture.
+
+00:07:42.880 --> 00:07:45.840
+Pourquoi ? A, Selenium limite le nombre de captures.
+
+00:07:45.840 --> 00:07:48.080
+B, les trois fichiers portent le même nom.
+
+00:07:48.080 --> 00:07:50.498
+C, les deux autres échecs sont imaginaires.
+
+00:07:51.098 --> 00:07:54.254
+Relis dans ta tête comment le nom du fichier est fabriqué.
+
+00:08:00.854 --> 00:08:04.300
+Réponse B. Le nom utilise la classe et la méthode.
+
+00:08:04.300 --> 00:08:06.840
+Or, les trois cas partagent la même méthode,
+
+00:08:06.840 --> 00:08:09.020
+donc chaque capture écrase la précédente.
+
+00:08:09.020 --> 00:08:12.460
+Pour corriger, on ajoute au nom l'identifiant unique du test,
+
+00:08:12.460 --> 00:08:16.420
+que JUnit fournit. Dans Allure, le problème n'existe pas,
+
+00:08:16.420 --> 00:08:18.941
+car chaque test garde ses propres pièces jointes.
+
+00:08:19.941 --> 00:08:23.800
+Une enquête pour toi. Le test du produit épuisé échoue.
+
+00:08:23.800 --> 00:08:26.740
+Il attendait le texte Épuisé, il a lu Ajouter.
+
+00:08:26.740 --> 00:08:30.080
+La capture confirme : le casque peut être acheté.
+
+00:08:30.080 --> 00:08:32.218
+Que vérifies-tu avant d'ouvrir un ticket ?
+
+00:08:32.818 --> 00:08:36.320
+Mets la vidéo en pause, et suis le schéma de l'enquête.
+
+00:08:36.320 --> 00:08:38.473
+Il y a deux explications possibles.
+
+00:08:43.473 --> 00:08:45.300
+Tout dépend du stock réel.
+
+00:08:45.300 --> 00:08:48.912
+On interroge donc l'API des produits, ce qui prend deux secondes.
+
+00:08:49.512 --> 00:08:53.040
+Si elle annonce cinq casques, quelqu'un a changé les données.
+
+00:08:53.040 --> 00:08:56.180
+Le site a raison, et c'est le test qui est fragile.
+
+00:08:56.180 --> 00:08:58.666
+Il doit préparer lui-même un produit épuisé.
+
+00:08:59.266 --> 00:09:02.160
+Si elle annonce zéro, la page se trompe.
+
+00:09:02.160 --> 00:09:07.080
+C'est un défaut, et tu ouvres un ticket avec la capture et la réponse de l'API.
+
+00:09:07.080 --> 00:09:10.200
+L'erreur à ne jamais faire : changer la valeur attendue,
+
+00:09:10.200 --> 00:09:12.558
+juste pour que le test redevienne vert.
+
+00:09:13.558 --> 00:09:16.540
+On résume. Une seule classe capture puis ferme,
+
+00:09:16.540 --> 00:09:18.307
+et tous les tests en profitent.
+
+00:09:18.907 --> 00:09:22.300
+Pour enquêter, tu lis le message, tu ouvres la capture,
+
+00:09:22.300 --> 00:09:24.210
+tu compares avec la règle du métier.
+
+00:09:24.810 --> 00:09:27.060
+Tu choisis le rapport selon le lecteur :
+
+00:09:27.060 --> 00:09:29.038
+console, page simple ou Allure.
+
+00:09:29.638 --> 00:09:33.346
+Et tu ne touches pas à une valeur attendue sans avoir compris.
+
+00:09:33.346 --> 00:09:35.140
+Tes tests parlent clairement.
+
+00:09:35.140 --> 00:09:36.840
+Il est temps de les faire aller plus vite,
+
+00:09:36.840 --> 00:09:38.680
+et sur d'autres navigateurs.
+
+00:09:38.680 --> 00:09:41.560
+Dans le module dix : Edge, le parallélisme,
+
+00:09:41.560 --> 00:09:42.941
+et Selenium Grid.

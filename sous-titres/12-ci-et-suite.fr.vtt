@@ -1,0 +1,565 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.040
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:04.040 --> 00:00:06.380
+Bravo, tu es arrivé au dernier module.
+
+00:00:06.380 --> 00:00:08.700
+Tes tests sont rangés, isolés, rapides,
+
+00:00:08.700 --> 00:00:10.107
+et leurs échecs s'expliquent.
+
+00:00:10.107 --> 00:00:12.780
+Il reste à les faire travailler sans toi,
+
+00:00:12.780 --> 00:00:14.240
+à chaque changement de code.
+
+00:00:14.240 --> 00:00:16.780
+Ensuite, on regardera au-delà de Selenium,
+
+00:00:16.780 --> 00:00:18.169
+et on fera le bilan.
+
+00:00:19.169 --> 00:00:23.200
+Un test qui dort sur ton ordinateur ne protège personne.
+
+00:00:23.200 --> 00:00:25.540
+L'intégration continue règle ce problème.
+
+00:00:25.540 --> 00:00:28.500
+On dit souvent CI, d'après les mots anglais.
+
+00:00:28.500 --> 00:00:31.480
+À chaque changement, un serveur récupère le code,
+
+00:00:31.480 --> 00:00:33.493
+le compile, et lance les tests.
+
+00:00:34.093 --> 00:00:39.100
+Dans mon parcours, j'ai intégré des tests dans Jenkins et dans GitLab CI.
+
+00:00:39.100 --> 00:00:41.800
+Les outils changent, avec GitHub Actions,
+
+00:00:41.800 --> 00:00:45.060
+GitLab ou Jenkins, mais les étapes restent les mêmes.
+
+00:00:45.060 --> 00:00:48.811
+Apprends les étapes, et tu passeras facilement d'un outil à l'autre.
+
+00:00:49.811 --> 00:00:52.143
+Voici ce trajet, étape par étape.
+
+00:00:52.743 --> 00:00:54.840
+Un collègue envoie son code.
+
+00:00:54.840 --> 00:00:57.760
+Le serveur prépare une machine neuve, vide.
+
+00:00:57.760 --> 00:01:03.220
+C'est un bon test en soi : si ton projet dépend d'un réglage caché sur ton ordinateur,
+
+00:01:03.220 --> 00:01:04.270
+il échouera ici.
+
+00:01:04.870 --> 00:01:07.120
+Il démarre le site, puis lance les tests,
+
+00:01:07.120 --> 00:01:09.131
+avec la même commande que toi.
+
+00:01:09.731 --> 00:01:12.240
+Il garde les preuves, même en cas d'échec.
+
+00:01:12.240 --> 00:01:13.725
+Surtout en cas d'échec.
+
+00:01:14.325 --> 00:01:16.314
+Et enfin, il donne son verdict.
+
+00:01:16.314 --> 00:01:18.480
+Vert, la fusion est possible.
+
+00:01:18.480 --> 00:01:23.214
+Rouge, elle est bloquée, à condition d'avoir configuré cette règle dans le dépôt.
+
+00:01:24.214 --> 00:01:27.620
+Le fichier complet est fourni avec le projet.
+
+00:01:27.620 --> 00:01:32.500
+Je précise qu'il n'a pas été lancé sur GitHub pendant la préparation du cours,
+
+00:01:32.500 --> 00:01:35.346
+donc attends-toi peut-être à un petit réglage chez toi.
+
+00:01:35.946 --> 00:01:38.080
+On dit quand il démarre : à chaque envoi,
+
+00:01:38.080 --> 00:01:39.932
+et à chaque demande de fusion.
+
+00:01:40.532 --> 00:01:44.620
+On demande une machine Linux, avec une limite de quinze minutes.
+
+00:01:44.620 --> 00:01:48.886
+Sans limite, un test bloqué peut occuper la machine pendant des heures.
+
+00:01:49.486 --> 00:01:53.020
+Puis on récupère le code, et on installe Java et Node,
+
+00:01:53.020 --> 00:01:58.020
+dans des versions fixées. La ligne cache garde les bibliothèques de Maven entre deux
+
+00:01:58.020 --> 00:01:59.564
+lancements, pour gagner du temps.
+
+00:02:00.564 --> 00:02:02.840
+On démarre le site en arrière-plan.
+
+00:02:02.840 --> 00:02:05.080
+Puis on l'interroge jusqu'à ce qu'il réponde.
+
+00:02:05.080 --> 00:02:08.340
+Tu reconnais l'idée : c'est une attente explicite,
+
+00:02:08.340 --> 00:02:09.544
+mais pour un serveur.
+
+00:02:10.144 --> 00:02:13.520
+On lance les tests. Chrome est déjà présent sur ces machines,
+
+00:02:13.520 --> 00:02:16.418
+et Selenium Manager trouve le pilote.
+
+00:02:17.018 --> 00:02:21.240
+On fabrique le rapport. La condition au milieu est essentielle.
+
+00:02:21.240 --> 00:02:24.620
+Sans elle, cette étape serait sautée dès qu'un test échoue,
+
+00:02:24.620 --> 00:02:26.784
+donc précisément quand tu en as besoin.
+
+00:02:27.384 --> 00:02:30.220
+Et on publie le rapport avec les captures.
+
+00:02:30.220 --> 00:02:32.600
+Tu les télécharges depuis la page du lancement,
+
+00:02:32.600 --> 00:02:34.589
+sans te connecter à la machine.
+
+00:02:35.589 --> 00:02:37.820
+Faut-il tout lancer à chaque fois ?
+
+00:02:37.820 --> 00:02:41.120
+Non. Une réponse qui arrive après une heure n'est plus lue.
+
+00:02:41.120 --> 00:02:43.700
+Les durées de ce tableau sont des repères à adapter,
+
+00:02:43.700 --> 00:02:44.512
+pas des normes.
+
+00:02:45.112 --> 00:02:47.580
+À chaque envoi, les tests rapides.
+
+00:02:47.580 --> 00:02:50.180
+À la demande de fusion, les parcours vitaux,
+
+00:02:50.180 --> 00:02:53.140
+sur un seul navigateur. C'est l'étiquette fumée,
+
+00:02:53.140 --> 00:02:55.401
+que tu as utilisée au module dix.
+
+00:02:56.001 --> 00:02:58.227
+La nuit, on a le temps, donc on lance tout.
+
+00:02:58.827 --> 00:03:02.220
+Et avant une livraison, on rejoue les parcours critiques,
+
+00:03:02.220 --> 00:03:05.079
+sur l'environnement le plus proche de la production.
+
+00:03:06.079 --> 00:03:09.120
+Le grand classique de la CI : ça marche chez moi.
+
+00:03:09.120 --> 00:03:11.161
+Voici les causes à vérifier en premier.
+
+00:03:11.761 --> 00:03:15.560
+L'écran. Sans fenêtre visible, la taille peut être différente,
+
+00:03:15.560 --> 00:03:19.453
+et un menu se cacher. C'est pourquoi notre projet fixe la taille.
+
+00:03:20.053 --> 00:03:24.460
+La vitesse. Une machine plus lente révèle l'attente que tu avais oubliée.
+
+00:03:24.460 --> 00:03:26.583
+Elle ne crée pas le défaut, elle le montre.
+
+00:03:27.183 --> 00:03:32.080
+Le système. Linux fait la différence entre majuscules et minuscules dans les noms de
+
+00:03:32.080 --> 00:03:33.516
+fichiers, Windows non.
+
+00:03:34.116 --> 00:03:36.180
+Et enfin, la langue et l'heure.
+
+00:03:36.180 --> 00:03:39.660
+Le serveur est peut-être en anglais, et à l'heure de Londres.
+
+00:03:39.660 --> 00:03:43.182
+Un test qui compare une date affichée peut tomber dans ce piège.
+
+00:03:44.182 --> 00:03:49.520
+Un autre échec fréquent en CI, reproduit ici en arrêtant le site avant les tests.
+
+00:03:49.520 --> 00:03:51.792
+On a choisi deux tests, pour aller vite.
+
+00:03:52.392 --> 00:03:55.180
+Deux tests échouent, et ils n'ont rien en commun :
+
+00:03:55.180 --> 00:03:58.320
+l'un appelle l'API, l'autre utilise le navigateur.
+
+00:03:58.320 --> 00:04:01.180
+Regarde la dernière ligne : zéro Failures,
+
+00:04:01.180 --> 00:04:04.919
+uniquement des Errors. Aucune vérification n'a pu être faite.
+
+00:04:05.519 --> 00:04:08.660
+La bonne réaction n'est pas d'ouvrir le code des tests.
+
+00:04:08.660 --> 00:04:12.420
+On vérifie d'abord si le site répond, avec une simple commande.
+
+00:04:12.420 --> 00:04:14.180
+Quand tout devient rouge en même temps,
+
+00:04:14.180 --> 00:04:16.080
+c'est presque toujours l'environnement.
+
+00:04:16.080 --> 00:04:19.600
+Beaucoup d'équipes ajoutent donc un petit contrôle de santé avant la série :
+
+00:04:19.600 --> 00:04:22.440
+si le site est absent, on s'arrête tout de suite,
+
+00:04:22.440 --> 00:04:24.006
+avec un message clair.
+
+00:04:25.006 --> 00:04:27.440
+Quand les tests quittent ton ordinateur,
+
+00:04:27.440 --> 00:04:29.400
+les mots de passe voyagent aussi.
+
+00:04:29.400 --> 00:04:30.840
+Prends de bonnes habitudes.
+
+00:04:31.440 --> 00:04:35.100
+Rien dans le dépôt, même privé, même dans un vieux commit.
+
+00:04:35.100 --> 00:04:36.752
+L'historique Git n'oublie pas.
+
+00:04:37.352 --> 00:04:41.690
+GitHub, GitLab et Jenkins proposent tous un coffre pour les secrets.
+
+00:04:42.290 --> 00:04:46.418
+Le test les lit au dernier moment, comme il lit déjà l'adresse du site.
+
+00:04:47.018 --> 00:04:49.300
+Et pense aux fuites indirectes.
+
+00:04:49.300 --> 00:04:53.880
+Une capture peut montrer un jeton, un journal peut contenir un mot de passe tapé par
+
+00:04:53.880 --> 00:04:57.911
+le robot. Ces fichiers sont ensuite partagés avec toute l'équipe.
+
+00:04:57.911 --> 00:05:01.066
+Utilise des comptes de test, avec des droits limités.
+
+00:05:02.066 --> 00:05:05.180
+Avant d'ajouter toujours plus de tests Selenium,
+
+00:05:05.180 --> 00:05:08.877
+regarde l'ensemble. On le dessine souvent comme une pyramide.
+
+00:05:09.477 --> 00:05:11.400
+En bas, les tests unitaires.
+
+00:05:11.400 --> 00:05:14.040
+Ils vérifient un calcul en quelques millisecondes,
+
+00:05:14.040 --> 00:05:15.203
+et il y en a beaucoup.
+
+00:05:15.803 --> 00:05:19.280
+Au milieu, les tests d'API, pour les règles du métier.
+
+00:05:19.280 --> 00:05:24.180
+Dans notre projet, vérifier la liste des produits par l'API prend moins d'une demi-seconde,
+
+00:05:24.180 --> 00:05:25.373
+sans navigateur.
+
+00:05:25.973 --> 00:05:29.440
+En haut, l'interface. C'est le plus proche de l'utilisateur,
+
+00:05:29.440 --> 00:05:32.300
+et aussi le plus lent et le plus fragile.
+
+00:05:32.300 --> 00:05:35.000
+Garde Selenium pour ce que lui seul peut prouver :
+
+00:05:35.000 --> 00:05:37.911
+le parcours complet, dans un vrai navigateur.
+
+00:05:38.911 --> 00:05:41.693
+On te demandera sûrement : pourquoi Selenium,
+
+00:05:41.693 --> 00:05:45.060
+et pas Playwright ? Playwright est un outil plus récent,
+
+00:05:45.060 --> 00:05:47.982
+développé par Microsoft. Comparons honnêtement.
+
+00:05:48.582 --> 00:05:52.880
+Selenium suit un standard public, écrit par le W3C,
+
+00:05:52.880 --> 00:05:54.678
+l'organisme des règles du web.
+
+00:05:55.278 --> 00:05:57.940
+Playwright attend tout seul avant chaque clic,
+
+00:05:57.940 --> 00:06:02.140
+isole chaque test à faible coût, et fournit des traces et des vidéos.
+
+00:06:02.140 --> 00:06:06.388
+Tout ce que nous avons construit dans les modules cinq et neuf y est déjà présent.
+
+00:06:06.988 --> 00:06:09.720
+En revanche, Selenium pilote le vrai Safari.
+
+00:06:09.720 --> 00:06:13.582
+Playwright utilise une version de son moteur, WebKit.
+
+00:06:14.182 --> 00:06:16.644
+Les deux parlent plusieurs langages, dont Java.
+
+00:06:17.644 --> 00:06:21.100
+Regarde les mêmes gestes, écrits avec les deux outils.
+
+00:06:21.100 --> 00:06:23.552
+Ce sont des extraits, pas un test complet.
+
+00:06:24.152 --> 00:06:27.160
+Avec Selenium, on attend, on cherche, on agit,
+
+00:06:27.160 --> 00:06:29.363
+et on lit le texte à un instant précis.
+
+00:06:29.963 --> 00:06:32.880
+Avec Playwright, l'attente a disparu du code,
+
+00:06:32.880 --> 00:06:35.360
+parce qu'elle est à l'intérieur de chaque action,
+
+00:06:35.360 --> 00:06:37.235
+et même de la vérification.
+
+00:06:37.835 --> 00:06:40.700
+Mais observe surtout ce qui ne change pas :
+
+00:06:40.700 --> 00:06:43.240
+trouver un élément avec un bon sélecteur,
+
+00:06:43.240 --> 00:06:45.520
+agir, vérifier un résultat.
+
+00:06:45.520 --> 00:06:48.800
+Ce que tu as appris ici te servira avec tous les outils.
+
+00:06:48.800 --> 00:06:52.081
+C'est d'ailleurs la meilleure raison de bien connaître Selenium.
+
+00:06:53.081 --> 00:06:56.840
+Alors, faut-il changer ? La réponse dépend de ta situation,
+
+00:06:56.840 --> 00:06:57.699
+pas de la mode.
+
+00:06:58.299 --> 00:07:01.088
+Une grande série stable a beaucoup de valeur.
+
+00:07:01.088 --> 00:07:05.180
+La réécrire coûte des mois, sans trouver un seul défaut de plus.
+
+00:07:05.180 --> 00:07:08.720
+Et si tu testes aussi des applications mobiles avec Appium,
+
+00:07:08.720 --> 00:07:12.301
+tu gardes les mêmes idées, car il utilise le même protocole.
+
+00:07:12.901 --> 00:07:17.080
+Pour un projet neuf, Playwright se met souvent en place plus vite.
+
+00:07:17.080 --> 00:07:21.000
+Mais attention : si ton instabilité vient des données partagées,
+
+00:07:21.000 --> 00:07:22.889
+changer d'outil ne la corrigera pas.
+
+00:07:23.889 --> 00:07:28.244
+Et si l'équipe décide de migrer, voici comment le faire sans tout arrêter.
+
+00:07:28.844 --> 00:07:31.860
+On mesure d'abord : la durée, le taux d'instabilité,
+
+00:07:31.860 --> 00:07:33.348
+et les causes des échecs.
+
+00:07:33.948 --> 00:07:36.520
+Puis on porte dix parcours représentatifs,
+
+00:07:36.520 --> 00:07:39.772
+et on compare avec un critère fixé à l'avance.
+
+00:07:40.372 --> 00:07:44.061
+Pas de gain ? On améliore l'existant, et on a économisé des mois.
+
+00:07:44.661 --> 00:07:48.440
+Un gain réel ? Les nouveaux tests s'écrivent avec le nouvel outil,
+
+00:07:48.440 --> 00:07:51.360
+et les anciens suivent, module par module.
+
+00:07:51.360 --> 00:07:55.680
+Tes Page Objects t'aident encore : on réécrit l'intérieur des pages,
+
+00:07:55.680 --> 00:07:56.902
+presque pas les tests.
+
+00:07:57.902 --> 00:08:00.300
+Mets-toi à la place d'un responsable.
+
+00:08:00.300 --> 00:08:03.480
+On te demande de passer six cents tests à Playwright en un mois,
+
+00:08:03.480 --> 00:08:06.020
+parce que neuf pour cent sont instables.
+
+00:08:06.020 --> 00:08:07.580
+Quelle est ta première action ?
+
+00:08:07.580 --> 00:08:09.840
+A, commencer la réécriture dès demain.
+
+00:08:09.840 --> 00:08:12.260
+B, refuser, car Selenium est meilleur.
+
+00:08:12.260 --> 00:08:15.466
+C, classer les causes d'instabilité, puis faire un pilote.
+
+00:08:16.066 --> 00:08:20.695
+Pense à ce qui se passera si la cause de l'instabilité se trouve dans les données.
+
+00:08:27.295 --> 00:08:30.660
+Réponse C. Tu réponds avec des faits et un chemin.
+
+00:08:30.660 --> 00:08:34.240
+Réécrire tout de suite, c'est trente tests par jour ouvré,
+
+00:08:34.240 --> 00:08:36.380
+sans savoir si le problème disparaîtra.
+
+00:08:36.380 --> 00:08:40.000
+Et refuser sans rien proposer ne règle ni la lenteur,
+
+00:08:40.000 --> 00:08:41.143
+ni l'instabilité.
+
+00:08:42.143 --> 00:08:45.220
+Dernier exercice, le plus utile de tous.
+
+00:08:45.220 --> 00:08:47.220
+Construis ton propre projet.
+
+00:08:47.220 --> 00:08:50.540
+Cinq parcours bien choisis suffisent, avec des pages rangées,
+
+00:08:50.540 --> 00:08:53.980
+des preuves, un rapport, et un lancement automatique.
+
+00:08:53.980 --> 00:08:56.040
+Utilise un site prévu pour l'entraînement,
+
+00:08:56.040 --> 00:08:59.720
+ou la boutique, jamais un vrai site sans autorisation.
+
+00:08:59.720 --> 00:09:02.460
+Puis présente-le à voix haute, en cinq minutes :
+
+00:09:02.460 --> 00:09:05.180
+le risque, tes choix, un échec et sa cause.
+
+00:09:05.780 --> 00:09:08.336
+Prends quelques jours, pas quelques minutes.
+
+00:09:08.336 --> 00:09:12.937
+Mets la vidéo en pause, et commence par écrire tes cinq parcours sur une feuille.
+
+00:09:17.937 --> 00:09:20.020
+Regarde le chemin parcouru.
+
+00:09:20.020 --> 00:09:23.290
+Il y a douze modules, tu découvrais le mot WebDriver.
+
+00:09:23.890 --> 00:09:27.500
+Tu sais maintenant ce qui se passe entre ton code et le navigateur,
+
+00:09:27.500 --> 00:09:29.466
+et pourquoi cela échoue parfois.
+
+00:09:30.066 --> 00:09:33.080
+Tu écris des sélecteurs solides, et tu attends un état,
+
+00:09:33.080 --> 00:09:34.255
+jamais une durée.
+
+00:09:34.855 --> 00:09:37.600
+Tu ranges ton code en pages, tu varies les données,
+
+00:09:37.600 --> 00:09:40.851
+et tu lances plusieurs tests à la fois sans les mélanger.
+
+00:09:41.451 --> 00:09:44.760
+Devant un test rouge, tu ne relances pas au hasard.
+
+00:09:44.760 --> 00:09:47.194
+Tu lis, tu regardes la preuve, tu conclus.
+
+00:09:47.794 --> 00:09:52.780
+Et tu sais le faire tourner sans toi, et discuter d'un choix d'outil avec des arguments.
+
+00:09:52.780 --> 00:09:55.060
+Fais les trois TP, relis le support de cours,
+
+00:09:55.060 --> 00:09:58.460
+et construis ton projet. C'était Idriss Kriouile.
+
+00:09:58.460 --> 00:10:01.067
+Merci de m'avoir suivi, et bons tests !

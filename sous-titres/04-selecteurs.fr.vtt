@@ -1,0 +1,559 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.400
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:04.400 --> 00:00:06.720
+Quand des tests cassent à chaque livraison,
+
+00:00:06.720 --> 00:00:08.960
+les sélecteurs sont les premiers suspects.
+
+00:00:08.960 --> 00:00:11.800
+Un bon sélecteur survit à un changement de couleur,
+
+00:00:11.800 --> 00:00:13.900
+de texte ou de mise en page.
+
+00:00:13.900 --> 00:00:15.482
+Voyons comment le choisir.
+
+00:00:16.482 --> 00:00:19.320
+Un localisateur, c'est une description.
+
+00:00:19.320 --> 00:00:21.460
+Tu ne donnes pas l'élément à Selenium,
+
+00:00:21.460 --> 00:00:23.507
+tu lui donnes un moyen de le retrouver.
+
+00:00:24.107 --> 00:00:25.840
+C'est comme indiquer une maison.
+
+00:00:25.840 --> 00:00:28.480
+Tu peux dire : la troisième à gauche après le feu.
+
+00:00:28.480 --> 00:00:31.020
+Ou bien : le douze, rue des Lilas.
+
+00:00:31.020 --> 00:00:35.040
+La première description devient fausse dès qu'on construit une maison de plus.
+
+00:00:35.040 --> 00:00:37.820
+La seconde reste vraie. Avec les sélecteurs,
+
+00:00:37.820 --> 00:00:39.265
+c'est exactement pareil.
+
+00:00:40.265 --> 00:00:43.900
+Pour écrire un sélecteur, il faut lire le HTML,
+
+00:00:43.900 --> 00:00:46.200
+le langage qui décrit la page.
+
+00:00:46.200 --> 00:00:48.343
+Voici de vrais morceaux de notre boutique.
+
+00:00:48.944 --> 00:00:51.600
+Le champ e-mail possède un identifiant unique,
+
+00:00:51.600 --> 00:00:53.467
+id. C'est le cas idéal.
+
+00:00:54.067 --> 00:00:57.393
+Une carte de produit porte l'attribut data testid.
+
+00:00:57.393 --> 00:01:00.780
+Cet attribut ne sert à rien pour l'utilisateur.
+
+00:01:00.780 --> 00:01:03.133
+L'équipe l'a posé exprès pour les tests.
+
+00:01:03.733 --> 00:01:07.940
+Le bouton a un aria label, un nom lu par les lecteurs d'écran.
+
+00:01:07.940 --> 00:01:11.990
+Tous les boutons affichent Ajouter, mais ce nom là dit lequel est lequel.
+
+00:01:12.590 --> 00:01:15.412
+Et le total a, lui aussi, son repère de test.
+
+00:01:16.412 --> 00:01:20.820
+Voici mon ordre de préférence, du plus stable au plus fragile.
+
+00:01:20.820 --> 00:01:24.500
+C'est une règle d'équipe que je recommande d'écrire noir sur blanc.
+
+00:01:25.100 --> 00:01:27.808
+En tête, l'identifiant et le repère de test.
+
+00:01:27.808 --> 00:01:30.576
+Ils ne dépendent ni du style, ni de la langue.
+
+00:01:31.176 --> 00:01:34.600
+Ensuite, les rôles d'accessibilité et le nom des champs.
+
+00:01:34.600 --> 00:01:38.260
+Un avantage caché : si ton test ne trouve pas le rôle,
+
+00:01:38.260 --> 00:01:39.877
+un lecteur d'écran non plus.
+
+00:01:40.477 --> 00:01:46.223
+Le texte affiché est lisible, mais il change avec une traduction ou une simple reformulation.
+
+00:01:46.823 --> 00:01:50.120
+Les classes de style changent à chaque nouveau design.
+
+00:01:50.120 --> 00:01:53.820
+Et la position dans la page est à refuser en revue de code.
+
+00:01:53.820 --> 00:01:56.163
+Un seul bloc ajouté, et tout casse.
+
+00:01:57.163 --> 00:01:59.913
+En pratique, pose-toi trois questions, dans l'ordre.
+
+00:02:00.513 --> 00:02:03.440
+Y a-t-il un identifiant ou un repère de test ?
+
+00:02:03.440 --> 00:02:05.410
+Si oui, prends-le et arrête-toi là.
+
+00:02:06.010 --> 00:02:09.120
+Sinon, un rôle, un nom ou un aria label ?
+
+00:02:09.120 --> 00:02:11.570
+On l'utilise avec un sélecteur CSS.
+
+00:02:12.170 --> 00:02:14.560
+Sinon, un texte qui ne change pas ?
+
+00:02:14.560 --> 00:02:17.835
+On passe alors au XPath, qui sait chercher par le texte.
+
+00:02:18.435 --> 00:02:20.840
+Et si rien ne convient, ne bricole pas.
+
+00:02:20.840 --> 00:02:24.220
+Va voir les développeurs, et demande un repère.
+
+00:02:24.220 --> 00:02:26.740
+Ajouter un attribut leur prend une minute.
+
+00:02:26.740 --> 00:02:29.120
+Cela t'évitera des heures de maintenance.
+
+00:02:29.120 --> 00:02:31.032
+C'est aussi ça, le métier de QA.
+
+00:02:32.032 --> 00:02:35.420
+Le CSS est connu pour décorer les pages,
+
+00:02:35.420 --> 00:02:38.440
+mais c'est aussi un excellent langage de recherche.
+
+00:02:38.440 --> 00:02:41.653
+Les sept formes que voici couvrent presque tous les besoins.
+
+00:02:42.253 --> 00:02:45.340
+Un espace signifie : quelque part à l'intérieur.
+
+00:02:45.340 --> 00:02:47.442
+Un chevron signifie : enfant direct.
+
+00:02:48.042 --> 00:02:50.240
+Entre crochets, on teste un attribut.
+
+00:02:50.240 --> 00:02:53.320
+L'accent circonflexe veut dire commence par,
+
+00:02:53.320 --> 00:02:55.200
+et le dollar veut dire finit par.
+
+00:02:55.800 --> 00:02:58.826
+On peut aussi exclure, avec not, ou viser un rang.
+
+00:02:59.426 --> 00:03:02.700
+La dernière forme est récente et très pratique.
+
+00:03:02.700 --> 00:03:05.220
+Elle trouve une carte selon ce qu'elle contient :
+
+00:03:05.220 --> 00:03:08.120
+ici, la carte dont le bouton est désactivé.
+
+00:03:08.120 --> 00:03:10.074
+Chez nous, c'est le casque épuisé.
+
+00:03:11.074 --> 00:03:13.400
+Je ne te demande pas de me croire.
+
+00:03:13.400 --> 00:03:18.678
+Le projet du cours contient une classe qui vérifie chaque sélecteur sur la vraie page des produits.
+
+00:03:19.278 --> 00:03:23.068
+Quatre produits, donc quatre cartes, quatre titres et quatre boutons.
+
+00:03:23.668 --> 00:03:27.370
+Mais seulement trois boutons actifs, puisque le casque est épuisé.
+
+00:03:27.970 --> 00:03:30.620
+Et les autres donnent bien le nombre prévu.
+
+00:03:30.620 --> 00:03:33.180
+C'est un bon réflexe : pour un sélecteur,
+
+00:03:33.180 --> 00:03:35.880
+demande-toi toujours combien de résultats tu attends.
+
+00:03:35.880 --> 00:03:38.060
+Pour cliquer, la réponse doit être un,
+
+00:03:38.060 --> 00:03:39.206
+exactement un.
+
+00:03:40.206 --> 00:03:42.248
+Et quand le sélecteur est mauvais ?
+
+00:03:42.248 --> 00:03:44.060
+Deux messages reviennent sans cesse.
+
+00:03:44.060 --> 00:03:48.080
+Le projet les provoque exprès, dans une classe nommée Pannes Test,
+
+00:03:48.080 --> 00:03:50.131
+pour que tu voies leur vrai visage.
+
+00:03:50.731 --> 00:03:54.280
+No such element : le sélecteur est bien écrit,
+
+00:03:54.280 --> 00:03:56.740
+mais il ne correspond à rien en ce moment.
+
+00:03:56.740 --> 00:03:59.600
+Le message répète le sélecteur utilisé.
+
+00:03:59.600 --> 00:04:02.780
+Copie-le dans ton navigateur, tu sauras tout de suite.
+
+00:04:03.380 --> 00:04:07.420
+Invalid selector : le sélecteur lui-même est mal écrit.
+
+00:04:07.420 --> 00:04:10.660
+Ici, un XPath a été donné à la place d'un CSS.
+
+00:04:10.660 --> 00:04:13.580
+Attendre plus longtemps ne servira à rien,
+
+00:04:13.580 --> 00:04:15.057
+il faut corriger le texte.
+
+00:04:16.057 --> 00:04:19.900
+Inutile de relancer un test pour essayer un sélecteur.
+
+00:04:19.900 --> 00:04:22.214
+Ton navigateur sait le faire tout de suite.
+
+00:04:22.814 --> 00:04:26.140
+Ouvre la page, puis appuie sur la touche F douze.
+
+00:04:26.140 --> 00:04:28.172
+Les outils de développement s'affichent.
+
+00:04:28.772 --> 00:04:31.740
+Va dans l'onglet Éléments, et appuie sur Contrôle F,
+
+00:04:31.740 --> 00:04:33.129
+comme pour une recherche.
+
+00:04:33.729 --> 00:04:37.940
+Colle ton sélecteur. Chrome accepte aussi bien le CSS que le XPath,
+
+00:04:37.940 --> 00:04:40.046
+et il surligne ce qu'il trouve.
+
+00:04:40.646 --> 00:04:43.417
+Regarde le compteur : tu veux lire un sur un.
+
+00:04:43.417 --> 00:04:46.880
+S'il affiche un sur douze, ton sélecteur est trop large,
+
+00:04:46.880 --> 00:04:49.863
+et Selenium prendrait le premier sans te prévenir.
+
+00:04:50.863 --> 00:04:54.100
+Le XPath est un autre langage de recherche.
+
+00:04:54.100 --> 00:04:57.304
+Il est plus bavard, mais il sait faire deux choses utiles :
+
+00:04:57.304 --> 00:05:00.277
+chercher par le texte, et remonter dans la page.
+
+00:05:00.877 --> 00:05:03.820
+Premier exemple, un bouton par son texte.
+
+00:05:03.820 --> 00:05:07.520
+La fonction normalize space nettoie les espaces en trop.
+
+00:05:07.520 --> 00:05:11.674
+Utilise-la toujours : elle évite des échecs incompréhensibles.
+
+00:05:12.274 --> 00:05:15.100
+Deuxième exemple, on part du titre Souris,
+
+00:05:15.100 --> 00:05:17.600
+puis on va vers le bouton placé juste après,
+
+00:05:17.600 --> 00:05:18.666
+au même niveau.
+
+00:05:19.266 --> 00:05:22.420
+Le troisième est le plus utile au quotidien.
+
+00:05:22.420 --> 00:05:26.000
+Dans un tableau, je veux le bouton de la ligne qui contient Clavier.
+
+00:05:26.000 --> 00:05:27.634
+Peu importe la place de la ligne.
+
+00:05:28.234 --> 00:05:31.598
+Et le dernier remonte, du titre vers la carte qui l'entoure.
+
+00:05:32.598 --> 00:05:35.640
+Pour bien comprendre, dessinons un tableau.
+
+00:05:35.640 --> 00:05:38.820
+La page est un arbre : la table contient des lignes,
+
+00:05:38.820 --> 00:05:40.709
+et chaque ligne contient des cellules.
+
+00:05:41.309 --> 00:05:43.220
+Tu connais le texte Clavier.
+
+00:05:43.220 --> 00:05:46.212
+C'est ton point de départ, parce que c'est la donnée stable.
+
+00:05:46.812 --> 00:05:48.497
+De là, tu remontes à la ligne.
+
+00:05:49.097 --> 00:05:51.500
+Tu peux ensuite lire les cellules voisines :
+
+00:05:51.500 --> 00:05:52.662
+le prix, le stock.
+
+00:05:53.262 --> 00:05:55.560
+Ou redescendre jusqu'au bouton.
+
+00:05:55.560 --> 00:05:59.000
+Partir d'une donnée connue, remonter, redescendre :
+
+00:05:59.000 --> 00:06:01.500
+ce mouvement règle presque tous les cas de tableaux.
+
+00:06:01.500 --> 00:06:04.131
+Tu l'essaieras sur la page d'atelier du projet.
+
+00:06:05.131 --> 00:06:07.580
+Voici un piège qui coûte des heures.
+
+00:06:07.580 --> 00:06:09.540
+J'ai déjà trouvé la carte de la souris,
+
+00:06:09.540 --> 00:06:11.772
+et je cherche un titre à l'intérieur.
+
+00:06:12.372 --> 00:06:14.820
+Avec deux barres obliques, sans point,
+
+00:06:14.820 --> 00:06:17.060
+le résultat est Clavier. Pourquoi ?
+
+00:06:17.060 --> 00:06:19.840
+Parce que deux barres repartent du haut de toute la page,
+
+00:06:19.840 --> 00:06:23.880
+même depuis un élément. On obtient donc le premier titre de la page.
+
+00:06:24.480 --> 00:06:27.620
+Avec un point devant, la recherche reste dans la carte,
+
+00:06:27.620 --> 00:06:29.480
+et on obtient bien Souris.
+
+00:06:29.480 --> 00:06:31.400
+C'est une vraie sortie du projet.
+
+00:06:31.400 --> 00:06:35.435
+Retiens la règle : dans un élément, le XPath commence par un point.
+
+00:06:36.435 --> 00:06:38.340
+Faut-il choisir un camp ? Non.
+
+00:06:38.340 --> 00:06:39.560
+Les deux ont leur place.
+
+00:06:40.160 --> 00:06:42.980
+Commence par le CSS. Il est plus court,
+
+00:06:42.980 --> 00:06:45.920
+tout le monde le lit, et il est parfait pour les attributs.
+
+00:06:45.920 --> 00:06:48.812
+Sa limite : il ne sait pas chercher par le texte.
+
+00:06:49.412 --> 00:06:51.820
+Prends le XPath quand tu pars d'un texte,
+
+00:06:51.820 --> 00:06:52.940
+ou quand tu dois remonter.
+
+00:06:52.940 --> 00:06:58.660
+La vitesse n'est pas un argument, la différence ne se voit pas dans un test de navigateur.
+
+00:06:58.660 --> 00:07:01.080
+Le vrai critère, c'est la stabilité.
+
+00:07:01.080 --> 00:07:05.614
+Et si ton XPath fait deux lignes, c'est le signe qu'il manque un repère dans la page.
+
+00:07:06.614 --> 00:07:10.580
+Selenium quatre propose aussi des localisateurs relatifs,
+
+00:07:10.580 --> 00:07:12.440
+basés sur la position à l'écran.
+
+00:07:13.040 --> 00:07:15.480
+Ici, je demande le champ placé sous l'e-mail,
+
+00:07:15.480 --> 00:07:17.920
+et j'obtiens celui du mot de passe.
+
+00:07:17.920 --> 00:07:20.620
+Il existe aussi au-dessus, à gauche, à droite,
+
+00:07:20.620 --> 00:07:21.863
+et à proximité.
+
+00:07:22.463 --> 00:07:25.440
+Ça marche, je l'ai vérifié sur la boutique.
+
+00:07:25.440 --> 00:07:28.360
+Mais réfléchis : sur un écran de téléphone,
+
+00:07:28.360 --> 00:07:30.360
+les champs peuvent être placés autrement,
+
+00:07:30.360 --> 00:07:33.220
+et le test change de cible sans prévenir.
+
+00:07:33.220 --> 00:07:36.890
+Garde donc cette solution pour les cas où rien d'autre n'est possible.
+
+00:07:37.890 --> 00:07:41.054
+Tu veux cliquer sur le bouton Ajouter de la souris.
+
+00:07:41.054 --> 00:07:44.320
+Trois propositions. A, le bouton de la deuxième carte.
+
+00:07:44.320 --> 00:07:46.860
+B, un bouton dont le texte est Ajouter.
+
+00:07:46.860 --> 00:07:50.181
+C, le bouton dont le nom accessible est Ajouter Souris.
+
+00:07:50.781 --> 00:07:55.600
+Pour chaque réponse, imagine que l'équipe ajoute demain un produit en tête de liste.
+
+00:08:02.200 --> 00:08:05.100
+La bonne réponse est C. Elle désigne la souris,
+
+00:08:05.100 --> 00:08:07.920
+où qu'elle soit. Avec A, un produit ajouté en tête,
+
+00:08:07.920 --> 00:08:10.080
+et le test achète un clavier.
+
+00:08:10.080 --> 00:08:13.340
+C'est le pire cas : il clique au mauvais endroit sans erreur.
+
+00:08:13.340 --> 00:08:16.740
+Avec B, trois boutons correspondent, et Selenium prend le premier,
+
+00:08:16.740 --> 00:08:18.151
+donc le clavier aussi.
+
+00:08:19.151 --> 00:08:21.220
+Exercice de revue de code.
+
+00:08:21.220 --> 00:08:23.760
+Un collègue te propose ce sélecteur.
+
+00:08:23.760 --> 00:08:26.720
+Il vise le bouton Modifier sur la ligne du casque.
+
+00:08:26.720 --> 00:08:29.651
+Donne deux raisons de le refuser, puis propose mieux.
+
+00:08:30.251 --> 00:08:35.540
+Mets la vidéo en pause. Tu peux essayer ta réponse sur la page d'atelier de la boutique,
+
+00:08:35.540 --> 00:08:37.294
+avec la touche F douze.
+
+00:08:42.294 --> 00:08:45.960
+Première raison : il casse dès qu'on ajoute un bloc dans la page.
+
+00:08:45.960 --> 00:08:49.600
+Deuxième raison, plus grave : il désigne la troisième ligne,
+
+00:08:49.600 --> 00:08:53.804
+pas le casque. Si on trie le tableau, il modifie un autre produit.
+
+00:08:54.404 --> 00:08:57.280
+La version stable part du nom du produit.
+
+00:08:57.280 --> 00:09:00.840
+Et comme on la met dans une petite méthode avec un paramètre,
+
+00:09:00.840 --> 00:09:02.589
+elle sert pour toutes les lignes.
+
+00:09:03.189 --> 00:09:05.960
+L'appel se lit presque comme une phrase.
+
+00:09:05.960 --> 00:09:09.520
+L'erreur fréquente est d'utiliser contient au lieu de égal.
+
+00:09:09.520 --> 00:09:13.288
+Chercher une commande numéro dix trouverait aussi la commande cent trois.
+
+00:09:14.288 --> 00:09:16.900
+En résumé. Cherche d'abord un repère stable,
+
+00:09:16.900 --> 00:09:19.014
+et demande-le s'il n'existe pas.
+
+00:09:19.614 --> 00:09:25.648
+Écris en CSS par défaut, et garde le XPath pour chercher un texte ou remonter dans la page.
+
+00:09:26.248 --> 00:09:27.840
+Compte toujours les résultats.
+
+00:09:27.840 --> 00:09:29.775
+Pour agir, il en faut un seul.
+
+00:09:30.375 --> 00:09:33.880
+Et n'oublie pas le petit point devant un XPath relatif.
+
+00:09:33.880 --> 00:09:36.380
+Maintenant, tu sais désigner un élément.
+
+00:09:36.380 --> 00:09:40.060
+Mais que se passe-t-il s'il n'est pas encore là quand le test le cherche ?
+
+00:09:40.060 --> 00:09:44.711
+C'est tout le sujet du module cinq, le plus important du cours : les attentes.
