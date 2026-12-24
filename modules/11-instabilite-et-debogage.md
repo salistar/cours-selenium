@@ -77,7 +77,7 @@ flowchart LR
 
 === schema | La méthode en cinq étapes
 ```mermaid
-flowchart TD
+flowchart LR
   A["1. Reproduire<br/>20 exécutions"] --> B["2. Lire les preuves<br/>vert contre rouge"]
   B --> C["3. Poser une<br/>hypothèse"]
   C --> D["4. Corriger<br/>la cause"]

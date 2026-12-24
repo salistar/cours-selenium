@@ -49,11 +49,11 @@ Règle qui désigne un élément de la page. En Java, c'est un objet By.
 
 === schema | Choisir en trois questions
 ```mermaid
-flowchart TD
-  A{"Un id ou un<br/>data-testid ?"} -->|oui| B["L'utiliser"]
-  A -->|non| C{"Un rôle, un nom,<br/>un aria-label ?"}
+flowchart LR
+  A["Un id ou un<br/>data-testid ?"] -->|oui| B["L'utiliser"]
+  A -->|non| C["Un rôle, un nom,<br/>un aria-label ?"]
   C -->|oui| D["CSS sur<br/>cet attribut"]
-  C -->|non| E{"Un texte<br/>stable ?"}
+  C -->|non| E["Un texte<br/>stable ?"]
   E -->|oui| F["XPath<br/>sur le texte"]
   E -->|non| G["Demander un repère<br/>aux développeurs"]
 ```
